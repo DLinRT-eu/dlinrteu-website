@@ -2,12 +2,16 @@
 // edge functions. Auto-discovers (or creates) the "DLinRT.eu Subscribers"
 // audience by name so no extra secret is required.
 
-const RESEND_API = "https://api.resend.com";
+const RESEND_API = "https://connector-gateway.lovable.dev/resend";
 export const AUDIENCE_NAME = "DLinRT.eu Subscribers";
 
-function authHeaders(apiKey: string) {
+function authHeaders(_legacyApiKey: string) {
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  const gatewayKey = Deno.env.get("LOVABLE_API_KEY");
+  if (!apiKey || !gatewayKey) throw new Error("Email service credentials are not configured");
   return {
-    Authorization: `Bearer ${apiKey}`,
+    Authorization: `Bearer ${gatewayKey}`,
+    "X-Connection-Api-Key": apiKey,
     "Content-Type": "application/json",
   };
 }

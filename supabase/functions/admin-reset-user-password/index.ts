@@ -1,5 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { Resend } from 'npm:resend@4.0.0';
+import { createResendClient } from '../_shared/resend-send.ts';
 
 const ALLOWED_ORIGINS = [
   'https://dlinrt.eu',
@@ -186,7 +186,7 @@ Deno.serve(async (req) => {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       }
-      const resend = new Resend(resendKey);
+      const resend = createResendClient(resendKey);
       const { error: sendError } = await resend.emails.send({
         from: 'DLinRT.eu <info@dlinrt.eu>',
         reply_to: "info@dlinrt.eu",

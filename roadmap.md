@@ -1,5 +1,14 @@
 # Roadmap
 
+## Reviewer evidence and email readiness — 2026-11-29
+- [x] Read all 58 annotated rows in the shared screening workbook; apply confirmed scores, nine additions and one removal.
+- [x] Verify task attribution, provisional markers, per-product scores and product-page visibility; five conditional conventional MRCAT scores retained as unscored context.
+- [x] Repair transactional email and newsletter audience/broadcast transport; 24 functions deployed, admin-only test delivered, audiences/broadcasts readable; company reminders not resent.
+- [x] Add regression tests and a reconciliation report; public product/task flows browser-verified on desktop and phone; preview build OK.
+- [ ] Mirada DOI 10.1016/j.radonc.2021.08.014 — awaiting readable full text to confirm Methods product name; Erasmus PDF located but retrieval returned 403/timed out.
+- [ ] Tracking-domain DNS — Resend reports failed tracking CNAME for info.dlinrt.eu; DNS owner action required. Sending DKIM/SPF are verified.
+- [ ] Resend failed certification reminders — awaits explicit user go-ahead; 48 failed events concern 45 distinct recipients, so avoid duplicate resends and retain suppression.
+
 ## Discontinued products
 - [x] Central lifecycle selectors, sourced market status and GE unconfirmed report; no database edits or ID changes.
 - [x] Historical hub, vendor groups, notices, exports and current-market counts; historical-only vendor pages retained.

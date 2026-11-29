@@ -32,6 +32,11 @@ export function resolveProductForCategory(
   if (!block) return p;
 
   const merged: ProductDetails = { ...p };
+  // Unscoped publications apply to every task; scoped ones must not leak
+  // evidence from another task into the active tab's score or exports.
+  merged.keyPapers = p.keyPapers?.filter(
+    paper => !paper.appliesToCategory || paper.appliesToCategory === category,
+  );
   if (block.usesAI !== undefined) merged.usesAI = block.usesAI;
   if (block.trainingData !== undefined) merged.trainingData = block.trainingData;
   if (block.evaluationData !== undefined)

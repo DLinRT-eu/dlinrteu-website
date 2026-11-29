@@ -1,7 +1,7 @@
 import { disallowedLink } from "../_shared/admin-content.ts";
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { Resend } from 'npm:resend@4.0.0';
+import { createResendClient } from '../_shared/resend-send.ts';
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -341,7 +341,7 @@ serve(async (req) => {
   </div>
 </body></html>`;
 
-      const resend = new Resend(RESEND_API_KEY);
+      const resend = createResendClient(RESEND_API_KEY);
       const { error: sendError } = await resend.emails.send({
         from: 'DLinRT.eu <info@dlinrt.eu>',
         reply_to: "info@dlinrt.eu",
@@ -476,7 +476,7 @@ serve(async (req) => {
   </div>
 </body></html>`;
 
-    const resend = new Resend(RESEND_API_KEY);
+    const resend = createResendClient(RESEND_API_KEY);
     const { error: sendError } = await resend.emails.send({
       from: 'DLinRT.eu <info@dlinrt.eu>',
       reply_to: "info@dlinrt.eu",
