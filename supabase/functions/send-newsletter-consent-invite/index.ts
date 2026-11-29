@@ -1,3 +1,4 @@
+import { resendFetch } from "../_shared/resend-send.ts";
 // Supabase Edge Function: send-newsletter-consent-invite
 // Called right after account signup when the user did NOT tick the newsletter
 // checkbox. Creates a pending (unsubscribed) subscriber row and emails a
@@ -14,7 +15,7 @@ function createResend(apiKey: string | undefined) {
   return {
     emails: {
       async send(payload: Record<string, unknown>) {
-        const res = await fetch("https://api.resend.com/emails", {
+        const res = await resendFetch("/emails", {
           method: "POST",
           headers: {
             "Authorization": `Bearer ${apiKey ?? ""}`,

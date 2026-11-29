@@ -1,3 +1,4 @@
+import { resendFetch } from "../_shared/resend-send.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.108.2";
 import { dailySendCount, isSuppressed, wouldExceedDailyCap, logEmailSend } from "../_shared/email-delivery.ts";
@@ -95,7 +96,7 @@ function buildHtml(opts: {
 }
 
 async function sendViaResend(apiKey: string, payload: Record<string, unknown>) {
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await resendFetch("/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify(payload),

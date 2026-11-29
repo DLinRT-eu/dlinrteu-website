@@ -1,3 +1,4 @@
+import { resendFetch } from "../_shared/resend-send.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.108.2";
 
@@ -5,7 +6,7 @@ function createResend(apiKey: string | undefined) {
   return {
     emails: {
       async send(payload: Record<string, unknown>) {
-        const res = await fetch("https://api.resend.com/emails", {
+        const res = await resendFetch("/emails", {
           method: "POST",
           headers: {
             "Authorization": `Bearer ${apiKey ?? ""}`,

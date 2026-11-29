@@ -1,3 +1,4 @@
+import { resendFetch } from "../_shared/resend-send.ts";
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 
@@ -162,7 +163,7 @@ serve(async (req) => {
       </html>
     `;
 
-    const emailResponse = await fetch('https://api.resend.com/emails', {
+    const emailResponse = await resendFetch('/emails', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${RESEND_API_KEY}` },
       body: JSON.stringify({
