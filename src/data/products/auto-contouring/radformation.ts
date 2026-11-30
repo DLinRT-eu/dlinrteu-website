@@ -81,6 +81,7 @@ export const RADFORMATION_PRODUCTS: ProductDetails[] = [
     ],
     githubUrl: "https://github.com/DLinRT-eu/dlinrteu-website/tree/main/src/data/products/auto-contouring/radformation.ts",
     keyPapers: [
+      {"doi": "10.1371/journal.pone.0363053", "title": "Enhancing auto-segmentation accuracy and robustness through multiple deep learning systems", "authors": "Zhang Y, Zarenia M, Sarosiek C, Yuan L, Paulson E, Qi XS", "journal": "PLOS One", "year": "2026", "evidenceRigor": "E1", "clinicalImpact": "L2", "rationale": "Added 2026-11-30 from a Europe PMC search (RSNA 2026 sweep); DOI verified via Crossref; pending reviewer check. Retrospective proof-of-concept fusing three commercial systems (Radformation AutoContour v1.0.25 among them, per full text) and one research model on 35 abdominal CTs from three institutions; stomach, duodenum, liver and right kidney; DSC/HD95 and contour-quality endpoints. The product is a fusion input, not the primary object of study, so rigor stays E1; geometric endpoints only (L2). Elekta research agreement for the research model.", "vendorIndependent": true, "multiCenter": true, "multiNational": false, "prospective": false, "externalValidation": false},
       {
         doi: "10.29384/rbfm.2025.v19.19849001797",
         year: "2025",
