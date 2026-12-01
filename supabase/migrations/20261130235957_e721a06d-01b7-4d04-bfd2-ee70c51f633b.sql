@@ -1,0 +1,1 @@
+INSERT INTO public.company_product_ownership (company_id, product_id) VALUES ('pvmed','pvmed-icurve-pro') ON CONFLICT DO NOTHING;

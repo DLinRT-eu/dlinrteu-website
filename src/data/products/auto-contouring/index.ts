@@ -9,6 +9,7 @@ import { THERAPANACEA_SEGMENTATION } from "../therapanaceaApplications";
 
 import { AI_MEDICAL_PRODUCTS } from "./ai-medical";
 import { CARINA_PRODUCTS } from "./carina";
+import { PVMED_PRODUCTS } from "./pvmed";
 import { CORELINE_PRODUCTS } from "./coreline";
 import { EVERFORTUNE_PRODUCTS } from "./everfortune";
 import { GE_HEALTHCARE_PRODUCTS } from "./ge-healthcare";
@@ -45,6 +46,7 @@ export const AUTO_CONTOURING_PRODUCTS: ProductDetails[] = [
 
   ...AI_MEDICAL_PRODUCTS,
   ...CARINA_PRODUCTS,
+  ...PVMED_PRODUCTS,
   ...CORELINE_PRODUCTS,
   ...EVERFORTUNE_PRODUCTS,
   ...GE_HEALTHCARE_PRODUCTS,

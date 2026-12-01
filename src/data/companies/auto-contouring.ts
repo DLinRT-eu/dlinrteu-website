@@ -306,4 +306,14 @@ export const AUTO_CONTOURING_COMPANIES: CompanyDetails[] = [
     "logoUrl": "/logos/neosoma.png",
     "primaryTask": "Auto-Contouring"
   },
+  {
+    "id": "pvmed",
+    "name": "PVmed",
+    "description": "Perception Vision Medical Technology (Guangzhou, China), developer of radiotherapy contouring, image fusion and adaptive assessment software.",
+    "website": "https://pvmedtech.net/",
+    "productIds": ["pvmed-icurve-pro"],
+    "category": "Auto-Contouring",
+    "logoUrl": "/logos/pvmed.png",
+    "primaryTask": "Auto-Contouring"
+  },
 ];
