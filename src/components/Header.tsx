@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Package, Building2, Newspaper, Eye, Shield, LayoutDashboard, BookOpen, Activity, FlaskConical, Lightbulb, Calendar, LogOut, User as UserIcon, Info, Search } from 'lucide-react';
 import { Button } from './ui/button';
@@ -12,7 +12,9 @@ import { useRoles } from '@/contexts/RoleContext';
 import { useToast } from '@/hooks/use-toast';
 import NotificationBell from './notifications/NotificationBell';
 import { getRoleDashboardRoute } from '@/utils/roleDashboardUtils';
-import { CommandPalette, useCommandPalette } from './CommandPalette';
+import { useCommandPalette } from './useCommandPalette';
+
+const CommandPalette = lazy(() => import('./CommandPalette'));
 import ThemeToggle from './ThemeToggle';
 import FontSizeControl from './common/FontSizeControl';
 
@@ -210,7 +212,11 @@ const Header = () => {
         </div>
       </div>
     </header>
-    <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+    {paletteOpen && (
+      <Suspense fallback={null}>
+        <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      </Suspense>
+    )}
     </>
   );
 };

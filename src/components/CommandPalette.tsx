@@ -233,19 +233,6 @@ export function CommandPalette({ open, onOpenChange }: Props) {
   );
 }
 
-export function useCommandPalette() {
-  const [open, setOpen] = useState(false);
+export default CommandPalette;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  return { open, setOpen };
-}
+export { useCommandPalette } from "./useCommandPalette";

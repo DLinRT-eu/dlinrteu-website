@@ -14,3 +14,5 @@
 - Admin-authored email text passes `_shared/admin-content.ts` (links limited to DLinRT/DOI domains), and notification functions take outcomes/assignments from stored records, not caller fields — why: email endpoints must not relay arbitrary content.
 - Company-verified badge is computed once via `useProductVerifications` (public `get_public_product_verifications` RPC + `certificationStatus` utils) and rendered with `VerifiedBadge` — why: cards, filter, company pages and compare must agree on valid/outdated status.
 - Email sends use `_shared/resend-send.ts`; audience/broadcast helpers also use the linked Resend connector gateway, never the connector credential on api.resend.com — why: connection keys are not provider API keys and direct requests fail authentication.
+
+- The header search palette (`CommandPalette`) is lazy-loaded on open; keep product/company data (`@/data`, `DataService`) out of anything imported eagerly by `App.tsx`/`Header` — why: it put ~1.6 MB of catalogue data into every page's first download.
