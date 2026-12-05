@@ -211,7 +211,7 @@ export default function Auth() {
       
       setLoading(true);
       
-      const { error: signUpError } = await signUp(
+      const { error: signUpError, userId: newUserId } = await signUp(
         validation.email,
         validation.password,
         {
@@ -243,11 +243,12 @@ export default function Auth() {
           } catch (newsletterErr) {
             console.warn('Newsletter subscription failed (non-blocking):', newsletterErr);
           }
-        } else {
+        } else if (newUserId) {
           // No opt-in: send a one-time consent invite with a confirmation link.
           try {
             await supabase.functions.invoke('send-newsletter-consent-invite', {
               body: {
+                userId: newUserId,
                 email: validation.email,
                 firstName: validation.firstName,
                 lastName: validation.lastName,

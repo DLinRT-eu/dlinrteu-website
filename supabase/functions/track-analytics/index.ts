@@ -186,10 +186,10 @@ Deno.serve(async (req) => {
       }
 
       // Daily totals are derived server-side from stored rows; caller totals
-      // are ignored. Page counters may only grow by a small bounded step per call.
-      const MAX_VISIT_STEP = 5;
-      const MAX_DURATION_STEP = 3600;
-      const pageEntries = Object.entries((pageVisits ?? {}) as Record<string, { count: number; totalDuration: number }>);
+      // are ignored. Each call may add at most one visit per page, for at most 10 pages.
+      const MAX_VISIT_STEP = 1;
+      const MAX_DURATION_STEP = 1800;
+      const pageEntries = Object.entries((pageVisits ?? {}) as Record<string, { count: number; totalDuration: number }>).slice(0, 10);
       let existingPages: { path: string; visit_count: number; total_duration: number }[] = [];
       if (pageEntries.length) {
         const { data: rows } = await supabase

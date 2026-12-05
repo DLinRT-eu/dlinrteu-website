@@ -112,7 +112,7 @@ const innerHandler = async (req: Request): Promise<Response> => {
         { status: 413, headers: { "Content-Type": "application/json", ...corsHeaders } },
       );
     }
-    let body: { firstName?: string; lastName?: string; email?: string };
+    let body: { userId?: string; firstName?: string; lastName?: string; email?: string };
     try {
       body = JSON.parse(rawBody);
     } catch {
@@ -121,9 +121,10 @@ const innerHandler = async (req: Request): Promise<Response> => {
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } },
       );
     }
-    const { firstName, lastName, email } = body;
+    const { userId, firstName, lastName, email } = body;
+    const isValidUserId = typeof userId === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId);
     const isValidEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!firstName?.trim() || !lastName?.trim() || !isValidEmail ||
+    if (!isValidUserId || !firstName?.trim() || !lastName?.trim() || !isValidEmail ||
         firstName.length > 100 || lastName.length > 100 || (email as string).length > 255) {
       return new Response(
         JSON.stringify({ error: "firstName, lastName and a valid email are required" }),
@@ -160,11 +161,13 @@ const innerHandler = async (req: Request): Promise<Response> => {
     const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();
     const { data: account } = await supabase
       .from("profiles")
-      .select("id")
-      .ilike("email", normalizedEmail)
+      .select("id, email")
+      .eq("id", userId as string)
       .gte("created_at", since)
       .maybeSingle();
-    if (!account) return genericOk();
+    // The new account's id (returned only to the browser that created it) must
+    // match the submitted address, so arbitrary addresses cannot be targeted.
+    if (!account || String(account.email ?? "").toLowerCase() !== normalizedEmail) return genericOk();
 
     const { count: alreadyInvited } = await supabase
       .from("email_send_log")

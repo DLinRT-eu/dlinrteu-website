@@ -20,7 +20,7 @@ interface AuthContextType {
   loading: boolean;
   profileLoading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
-  signUp: (email: string, password: string, data: SignUpData) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, data: SignUpData) => Promise<{ error: any; userId?: string }>;
   signOut: () => Promise<void>;
   profile: Profile | null;
   roles: AppRole[];
@@ -141,7 +141,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       
       const redirectUrl = `${window.location.origin}/`;
       
-      const { error } = await supabase.auth.signUp({
+      const { data: signUpResult, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -167,7 +167,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { error };
       }
 
-      return { error: null };
+      return { error: null, userId: signUpResult.user?.id };
     } catch (error: any) {
       console.error('[Auth] Sign up failed');
       return { error };
