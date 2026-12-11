@@ -7,7 +7,8 @@
  *   - minimatch: ^9.0.9
  *   - brace-expansion: ^2.1.1
  */
-import ExcelJS from 'exceljs';
+// Loaded on demand: exceljs is ~900 kB and only needed when a user exports.
+const loadExcelJS = async () => (await import('exceljs')).default;
 
 /**
  * Sanitize a worksheet name for ExcelJS / Excel compatibility.
@@ -35,6 +36,7 @@ export interface ExcelSheetAoa {
  * Creates an Excel workbook from an array of sheets with JSON data
  */
 export async function createExcelWorkbook(sheets: ExcelSheet[]): Promise<Blob> {
+  const ExcelJS = await loadExcelJS();
   const workbook = new ExcelJS.Workbook();
   workbook.created = new Date();
   
@@ -91,6 +93,7 @@ export async function createExcelWorkbook(sheets: ExcelSheet[]): Promise<Blob> {
  * Creates an Excel workbook from an array of sheets with array-of-arrays data
  */
 export async function createExcelWorkbookAoa(sheets: ExcelSheetAoa[]): Promise<Blob> {
+  const ExcelJS = await loadExcelJS();
   const workbook = new ExcelJS.Workbook();
   workbook.created = new Date();
   

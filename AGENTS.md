@@ -16,3 +16,4 @@
 - Email sends use `_shared/resend-send.ts`; audience/broadcast helpers also use the linked Resend connector gateway, never the connector credential on api.resend.com — why: connection keys are not provider API keys and direct requests fail authentication.
 
 - The header search palette (`CommandPalette`) is lazy-loaded on open; keep product/company data (`@/data`, `DataService`) out of anything imported eagerly by `App.tsx`/`Header` — why: it put ~1.6 MB of catalogue data into every page's first download.
+- Export libraries (`exceljs`, `jspdf`, `jspdf-autotable`, `jszip`) are loaded with dynamic `import()` inside the export function, never statically from code reachable by a public page — why: they added ~1.4 MB to the `/products` first download and delayed its LCP.

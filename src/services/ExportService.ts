@@ -3,15 +3,12 @@ import { Initiative } from "@/types/initiative";
 import { CompanyDetails } from "@/types/company";
 import { exportProductsToCSV } from "@/utils/exportProducts";
 import { exportModelCardToExcel } from "@/utils/modelCard/exporters/excelExporter";
-import { exportModelCardToPDF } from "@/utils/modelCard/exporters/pdfExporter";
 import { exportModelCardToJSON } from "@/utils/modelCard/exporters/jsonExporter";
 import { exportBulkProductsToExcel } from "@/utils/modelCard/exporters/bulkExcelExporter";
-import { exportBulkProductsToPDF } from "@/utils/modelCard/exporters/bulkPdfExporter";
 import { exportBulkProductsToJSON } from "@/utils/modelCard/exporters/bulkJsonExporter";
 import { downloadFHIRBundle, downloadFHIRBundleWithReport, getFHIRExportPreview } from "@/utils/fhir";
 import { exportHTADossier } from "@/utils/htaExport";
 import { objectsToCsv } from "@/utils/csv";
-import { downloadProductsBundle } from "@/utils/exportBundle";
 import { downloadEvidenceBySourceCsv } from "@/utils/evidenceSourceExport";
 import { exportBulkProductsToAidrt } from "@/utils/modelCard/exporters/bulkAidrtExporter";
 import { exportProductToAidrtJSON } from "@/utils/modelCard/aidrtExporter";
@@ -64,9 +61,12 @@ class ExportService {
         }
         break;
       case "pdf":
+        // PDF and ZIP libraries load on demand to keep them out of page loads.
         if (products.length === 1) {
+          const { exportModelCardToPDF } = await import("@/utils/modelCard/exporters/pdfExporter");
           exportModelCardToPDF(products[0]);
         } else {
+          const { exportBulkProductsToPDF } = await import("@/utils/modelCard/exporters/bulkPdfExporter");
           await exportBulkProductsToPDF(products);
         }
         break;
@@ -88,12 +88,14 @@ class ExportService {
       case "hta":
         await exportHTADossier(products, filename);
         break;
-      case "bundle":
+      case "bundle": {
+        const { downloadProductsBundle } = await import("@/utils/exportBundle");
         await downloadProductsBundle(products, {
           filename,
           companies: options.companies,
         });
         break;
+      }
       case "aidrt":
         if (products.length === 1) {
           exportProductToAidrtJSON(products[0]);

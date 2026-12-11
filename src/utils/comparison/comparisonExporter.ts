@@ -1,7 +1,7 @@
 import { ProductDetails } from "@/types/productDetails";
 import { exportToExcelMultiSheet } from "../excelExport";
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import type autoTableFn from 'jspdf-autotable';
 import { parseAndGroupStructures, formatGroupedStructuresForPDF } from '@/utils/structureGrouping';
 
 export interface ComparisonRow {
@@ -108,6 +108,7 @@ const normalizeUrl = (text: string): string => {
  * Render a side-by-side comparison table for the given product slice using autoTable.
  */
 const renderComparisonTable = (
+  autoTable: typeof autoTableFn,
   doc: jsPDF,
   productsSlice: ProductDetails[],
   comparisonData: ComparisonRow[],
@@ -194,6 +195,10 @@ const renderComparisonTable = (
 
 export const exportComparisonToPDF = async (products: ProductDetails[], comparisonData: ComparisonRow[]) => {
   try {
+    const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+      import('jspdf'),
+      import('jspdf-autotable'),
+    ]);
     const doc = new jsPDF('landscape', 'mm', 'a4');
     const pageWidth = doc.internal.pageSize.width;
     const pageHeight = doc.internal.pageSize.height;
@@ -236,7 +241,7 @@ export const exportComparisonToPDF = async (products: ProductDetails[], comparis
     // Split products into chunks of max 3 for readability on landscape A4
     const CHUNK_SIZE = 3;
     if (products.length <= CHUNK_SIZE) {
-      renderComparisonTable(doc, products, comparisonData, 0, yPosition);
+      renderComparisonTable(autoTable, doc, products, comparisonData, 0, yPosition);
     } else {
       let currentY = yPosition;
       for (let i = 0; i < products.length; i += CHUNK_SIZE) {
@@ -253,7 +258,7 @@ export const exportComparisonToPDF = async (products: ProductDetails[], comparis
           );
           currentY += 10;
         }
-        currentY = renderComparisonTable(doc, slice, comparisonData, i, currentY);
+        currentY = renderComparisonTable(autoTable, doc, slice, comparisonData, i, currentY);
       }
     }
 
