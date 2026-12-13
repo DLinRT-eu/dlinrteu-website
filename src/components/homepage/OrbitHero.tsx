@@ -73,7 +73,7 @@ const OrbitHero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-12 md:pt-10 md:pb-20">
 
         {/* ── Orbit visualization ─────────────────────────────────────── */}
-        <div className="relative mx-auto mt-6 md:mt-8 aspect-[16/10] max-w-5xl" style={{ containerType: "size" }}>
+        <div className="relative mx-auto mt-6 md:mt-8 aspect-[5/3] max-w-5xl" style={{ containerType: "size" }}>
           <svg
             className="absolute inset-0 w-full h-full"
             viewBox="0 0 1000 600"
@@ -146,15 +146,15 @@ const OrbitHero = () => {
             </g>
 
             {/* traveling satellites along the orbits — taxonomy colors */}
-            <circle r="3.5" fill={TASK_COLORS["Auto-Contouring"]}>
+            <circle className="orbit-satellite" r="3.5" fill={TASK_COLORS["Auto-Contouring"]}>
               <animateMotion dur="18s" repeatCount="indefinite"
                 path="M 960 300 A 460 180 0 1 1 40 300 A 460 180 0 1 1 960 300" />
             </circle>
-            <circle r="2.5" fill={TASK_COLORS["Image Synthesis"]}>
+            <circle className="orbit-satellite" r="2.5" fill={TASK_COLORS["Image Synthesis"]}>
               <animateMotion dur="14s" repeatCount="indefinite" begin="-6s"
                 path="M 820 300 A 320 120 0 1 0 180 300 A 320 120 0 1 0 820 300" />
             </circle>
-            <circle r="2" fill={TASK_COLORS["Reconstruction"]}>
+            <circle className="orbit-satellite" r="2" fill={TASK_COLORS["Reconstruction"]}>
               <animateMotion dur="22s" repeatCount="indefinite" begin="-3s"
                 path="M 960 300 A 460 180 0 1 1 40 300 A 460 180 0 1 1 960 300" />
             </circle>
@@ -162,11 +162,11 @@ const OrbitHero = () => {
 
             {/* twinkling background stars */}
             <g fill="#5090D0">
-              <circle cx="80"  cy="100" r="1.5" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" repeatCount="indefinite" /></circle>
-              <circle cx="930" cy="120" r="1.5" opacity="0.5"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="4s" repeatCount="indefinite" /></circle>
-              <circle cx="120" cy="500" r="1.2" opacity="0.6"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.5s" repeatCount="indefinite" /></circle>
-              <circle cx="880" cy="490" r="1.2" opacity="0.6"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.8s" repeatCount="indefinite" /></circle>
-              <circle cx="500" cy="60"  r="1.2" opacity="0.5"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="4.5s" repeatCount="indefinite" /></circle>
+              <circle cx="80"  cy="100" r="1.5" opacity="0.7" className="orbit-star" style={{ animationDuration: "3s" }} />
+              <circle cx="930" cy="120" r="1.5" opacity="0.5" className="orbit-star" style={{ animationDuration: "4s" }} />
+              <circle cx="120" cy="500" r="1.2" opacity="0.6" className="orbit-star" style={{ animationDuration: "3.5s" }} />
+              <circle cx="880" cy="490" r="1.2" opacity="0.6" className="orbit-star" style={{ animationDuration: "2.8s" }} />
+              <circle cx="500" cy="60"  r="1.2" opacity="0.5" className="orbit-star" style={{ animationDuration: "4.5s" }} />
             </g>
           </svg>
 
@@ -193,7 +193,7 @@ const OrbitHero = () => {
               <span className="absolute inset-0 rounded-full ring-1 ring-sky-300/50 animate-[corePulse_3s_ease-out_infinite]" />
               <span className="absolute inset-0 rounded-full ring-1 ring-sky-300/30 animate-[corePulse_3s_ease-out_1s_infinite]" />
               <div className="absolute inset-0 rounded-full bg-sky-300/40 blur-2xl scale-150" aria-hidden="true" />
-              <div className="relative flex items-center justify-center h-36 w-36 md:h-48 md:w-48 drop-shadow-[0_20px_30px_rgba(80,144,208,0.45)]">
+              <div className="relative flex items-center justify-center h-[18cqw] w-[18cqw] max-h-48 max-w-48 drop-shadow-[0_20px_30px_rgba(80,144,208,0.45)]">
                 <img
                   src="/LogoDLinRT.eu.png"
                   alt="DLinRT.eu — Catalog of Deep Learning Products in Radiotherapy"
@@ -202,7 +202,7 @@ const OrbitHero = () => {
                 />
               </div>
               {/* tiny meta label */}
-              <div className="mt-3 text-center text-[10px] font-mono uppercase tracking-[0.18em] text-slate-600">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 whitespace-nowrap text-center text-[10px] font-mono uppercase tracking-[0.18em] text-slate-600">
                 The hub
               </div>
             </div>
@@ -220,20 +220,21 @@ const OrbitHero = () => {
             return (
               <div
                 key={p.angle}
-                className="absolute left-1/2 top-1/2 group cursor-default"
+                className="absolute left-1/2 top-1/2 z-20 h-0 w-0 group cursor-default"
                 style={{
+                  transform: `translate(${((isOuter ? 46 : 32) * Math.cos(p.angle * Math.PI / 180)).toFixed(2)}cqw, ${((isOuter ? 30 : 20) * Math.sin(p.angle * Math.PI / 180)).toFixed(2)}cqh)`,
                   animation: `${isOuter ? "orbit-outer" : "orbit-inner"} ${duration}s linear ${delay}s infinite`,
                   willChange: "transform",
                 }}
                 title={p.task}
               >
                 <span
-                  className="relative block h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_4px_14px_-4px_rgba(15,23,42,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_8px_24px_-6px_rgba(80,144,208,0.5)]"
+                  className="relative block h-[3.5cqw] w-[3.5cqw] max-h-9 max-w-9 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_4px_14px_-4px_rgba(15,23,42,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_8px_24px_-6px_rgba(80,144,208,0.5)]"
                   style={{ background: `radial-gradient(circle at 30% 30%, ${highlight}, ${color} 70%)` }}
                   aria-hidden="true"
                 >
                   <span className="absolute inset-0 rounded-full bg-white/20 mix-blend-overlay" />
-                  <span className="absolute top-1 left-1.5 h-2.5 w-2.5 rounded-full bg-white/80 blur-[1px]" />
+                  <span className="absolute top-[12%] left-[18%] h-[28%] w-[28%] rounded-full bg-white/80 blur-[1px]" />
                   <span className="absolute -inset-1 rounded-full ring-1 ring-white/40 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </span>
               </div>
@@ -274,14 +275,14 @@ const OrbitHero = () => {
             }
             return css + "}";
           };
-          return build("orbit-outer", 46, 32) + build("orbit-inner", 32, 20);
+          return build("orbit-outer", 46, 30) + build("orbit-inner", 32, 20);
         })()}
         @keyframes corePulse {
           0%   { transform: scale(1);   opacity: 0.6; }
           100% { transform: scale(2.2); opacity: 0;   }
         }
         @keyframes orbit-spin {
-          to { transform: rotate(360deg); }
+          to { stroke-dashoffset: -180; }
         }
         .orbit-spin-slow { animation: orbit-spin 90s linear infinite; }
         .orbit-spin-rev  { animation: orbit-spin 70s linear infinite reverse; }
@@ -289,7 +290,14 @@ const OrbitHero = () => {
           to { transform: rotate(360deg); }
         }
         .radar-sweep { animation: radar 12s linear infinite; }
+        @keyframes orbit-twinkle {
+          50% { opacity: 0.2; }
+        }
+        .orbit-star { animation: orbit-twinkle 3s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
+          .orbit-satellite { display: none; }
+          .orbit-star { animation: none; }
+          [class*="animate-[corePulse"] { animation: none !important; }
           .orbit-spin-slow,.orbit-spin-rev,.radar-sweep { animation: none; }
           [style*="orbit-outer"],[style*="orbit-inner"] { animation: none !important; }
         }

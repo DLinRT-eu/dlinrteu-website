@@ -17,3 +17,5 @@
 
 - The header search palette (`CommandPalette`) is lazy-loaded on open; keep product/company data (`@/data`, `DataService`) out of anything imported eagerly by `App.tsx`/`Header` — why: it put ~1.6 MB of catalogue data into every page's first download.
 - Export libraries (`exceljs`, `jspdf`, `jspdf-autotable`, `jszip`) are loaded with dynamic `import()` inside the export function, never statically from code reachable by a public page — why: they added ~1.4 MB to the `/products` first download and delayed its LCP.
+
+- Homepage orbit geometry uses the same 5:3 coordinate space for rings and balls, with explicit static ball transforms when animation is disabled — why: reduced-motion preferences must not collapse the balls behind the logo.
