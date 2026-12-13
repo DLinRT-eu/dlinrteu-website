@@ -1,5 +1,15 @@
 # Roadmap
 
+## Selected security findings — 2026-12-13
+- [x] Restrict active review-round listing to assigned reviewers, retaining admin access.
+- [x] Require signed mailbox confirmation before public newsletter enrollment; no existing subscriber changes.
+- [x] Use confirmed, exact email ownership for private exports; omit caller content from security diagnostics.
+- [x] Sanitize inbox HTML and show actual link destinations; retain legitimate links and optional images.
+- [x] Review company certification: intentional manufacturer attestation, not independent clinical approval; no workflow changes.
+- [x] Run 13 focused regression tests, confirm live rejection paths and browser-check the newsletter prompt and sanitization helper; no real email sent or authenticated reviewer/inbox session exercised.
+- [ ] Legacy analytics writes — awaiting approval to restrict to signed-in users; anonymous visitor counts would stop.
+- [ ] Newsletter consent invitations — awaiting approval to require authentication and defer sending until account verification.
+
 ## Reviewer evidence and email readiness — 2026-11-29
 - [x] Read all 58 annotated rows in the shared screening workbook; apply confirmed scores, nine additions and one removal.
 - [x] Verify task attribution, provisional markers, per-product scores and product-page visibility; five conditional conventional MRCAT scores retained as unscored context.

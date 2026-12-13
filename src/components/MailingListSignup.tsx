@@ -71,7 +71,7 @@ const MailingListSignup = () => {
 
       setIsSuccess(true);
       form.reset();
-      toast.success('Successfully subscribed to newsletter!');
+      toast.success('Check your email to confirm your subscription.');
     } catch (error: any) {
       console.error('Newsletter subscription error:', error);
       toast.error(error.message || 'Failed to subscribe. Please try again.');
@@ -85,10 +85,10 @@ const MailingListSignup = () => {
       <div className="text-center p-6 bg-green-50 rounded-lg border border-green-200">
         <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-green-800 mb-2">
-          Welcome to the DLinRT Newsletter!
+          Check your email
         </h3>
         <p className="text-green-700 text-sm">
-          Thank you for subscribing. Check your email for a confirmation message.
+          Click the confirmation link in your email to join the newsletter. You are not subscribed until you confirm.
         </p>
         <Button 
           variant="outline" 

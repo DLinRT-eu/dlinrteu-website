@@ -173,7 +173,7 @@ Deno.serve(async (req) => {
       });
 
     if (error) {
-      console.error('Error inserting security event:', error);
+      console.error('Failed to store security event');
       return new Response(JSON.stringify({ error: 'Failed to log security event' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -181,11 +181,8 @@ Deno.serve(async (req) => {
     }
 
     if (eventData.severity === 'critical') {
-      console.error(`CRITICAL SECURITY EVENT: ${eventData.event_type}`, {
-        fingerprint: hashedFingerprint,
-        details: eventData.details,
-        url: eventData.url
-      });
+      // Caller content stays in the access-controlled event record, never diagnostics.
+      console.error(`CRITICAL SECURITY EVENT: ${eventData.event_type}`);
     }
 
     return new Response(JSON.stringify({ success: true }), {
@@ -194,7 +191,7 @@ Deno.serve(async (req) => {
     });
 
   } catch (error) {
-    console.error('Error in track-security-event function:', error);
+    console.error('Failed to process security event');
     return new Response(JSON.stringify({ error: 'Internal server error' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

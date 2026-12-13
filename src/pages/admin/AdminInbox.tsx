@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Inbox, Paperclip, RefreshCw, Reply, ReplyAll, Search, Send, ImageIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { buildInboxSrcDoc } from '@/utils/inboxHtml';
 
 type Folder = 'inbox' | 'sent';
 
@@ -48,11 +49,6 @@ async function callInbox<T>(body: Record<string, unknown>): Promise<T> {
     throw new Error(details?.error ?? 'Could not reach the mailbox');
   }
   return data as T;
-}
-
-function buildSrcDoc(html: string, allowImages: boolean): string {
-  const img = allowImages ? 'img-src * data: cid:;' : 'img-src data:;';
-  return `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; ${img}"><base target="_blank"></head><body style="font-family:Arial,sans-serif;font-size:14px;margin:12px">${html}</body></html>`;
 }
 
 export default function AdminInbox() {
@@ -235,8 +231,11 @@ export default function AdminInbox() {
                     </div>
                   )}
                   {selected.html ? (
-                    <iframe title="Message" sandbox="allow-popups allow-popups-to-escape-sandbox" className="h-[55vh] w-full rounded-md border bg-background"
-                      srcDoc={buildSrcDoc(selected.html, allowImages)} />
+                    <div className="space-y-2">
+                      <p className="text-xs text-muted-foreground">External email content. Links show their destination; verify the sender before opening links or attachments.</p>
+                      <iframe title="Message" sandbox="allow-popups allow-popups-to-escape-sandbox" className="h-[55vh] w-full rounded-md border bg-background"
+                        srcDoc={buildInboxSrcDoc(selected.html, allowImages)} />
+                    </div>
                   ) : (
                     <pre className="whitespace-pre-wrap break-words font-sans text-sm">{selected.text || '(empty message)'}</pre>
                   )}

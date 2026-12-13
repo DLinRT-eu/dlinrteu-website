@@ -19,3 +19,7 @@
 - Export libraries (`exceljs`, `jspdf`, `jspdf-autotable`, `jszip`) are loaded with dynamic `import()` inside the export function, never statically from code reachable by a public page — why: they added ~1.4 MB to the `/products` first download and delayed its LCP.
 
 - Homepage orbit geometry uses the same 5:3 coordinate space for rings and balls, with explicit static ball transforms when animation is disabled — why: reduced-motion preferences must not collapse the balls behind the logo.
+
+- Public newsletter requests only send signed mailbox-confirmation links; only confirmation creates subscriptions — why: strangers must not enroll other addresses.
+- Inbox HTML uses `inboxHtml` sanitization and visible link destinations — why: email must not impersonate trusted controls.
+- GDPR exports require a confirmed email and exact equality; security diagnostics omit caller content — why: private records and logs stay isolated.
