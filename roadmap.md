@@ -1,5 +1,12 @@
 # Roadmap
 
+## Catalogue consistency and updates — 2026-12-20
+- [ ] Refresh all-product audit and verify site-wide counts, mappings and links.
+- [ ] Investigate EUDAMED access; preserve previous registry on failure; report vendor coverage.
+- [ ] Research vendor updates and open leads, separating verified changes from decisions.
+- [ ] Check new literature, legacy scores and aggregate mismatches; preserve reviewer decisions.
+- [ ] Apply supported corrections, run focused checks and deliver reports.
+
 ## Selected security findings — 2026-12-13
 - [x] Restrict active review-round listing to assigned reviewers, retaining admin access.
 - [x] Require signed mailbox confirmation before public newsletter enrollment; no existing subscriber changes.

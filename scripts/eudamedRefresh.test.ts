@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { diffRegistry, mergeRegistry, nextSnapshotDate } from "../src/utils/eudamedRefresh";
+import { diffRegistry, mergeRegistry, nextSnapshotDate, getReconfirmedRefreshIds } from "../src/utils/eudamedRefresh";
 
 const rec = (basicUdi: string, emdnCode?: string) => ({ basicUdi, emdnCode, sourceUrl: "x", lastVerified: "2026-11-09" });
 
@@ -28,5 +28,18 @@ describe("nextSnapshotDate", () => {
   });
   test("moves to today when a device lookup succeeded", () => {
     expect(nextSnapshotDate(true, "2026-11-09", "2026-11-19")).toBe("2026-11-19");
+  });
+});
+
+describe("unresolved device associations", () => {
+  test("an old unmatched association keeps its record and original verification date", () => {
+    const previous = { a: [rec("A1")] } as never;
+    const ids = getReconfirmedRefreshIds(previous, {}, ["a"]);
+    const next = mergeRegistry(previous, {}, ids);
+    expect(next.a[0].basicUdi).toBe("A1");
+    expect(next.a[0].lastVerified).toBe("2026-11-09");
+  });
+  test("reconfirmed and newly matched products are refreshed", () => {
+    expect([...getReconfirmedRefreshIds({ a: [rec("A1")] } as never, { a: [rec("A2")], b: [rec("B1")] } as never, ["a", "b"])]).toEqual(["a", "b"]);
   });
 });

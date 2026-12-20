@@ -14,10 +14,13 @@
  * Usage:
  *   bun run eudamed:refresh [-- --company="Elekta"] [--delay=500] [--dry-run]
  * Company runs update only that vendor's products; failed lookups keep previous records.
+ * Current bulk extract: --bulk-file=/tmp/eudamed.json.gz --expected-bytes=<Content-Range total>
+ * Optional --out-dir=/tmp/eudamed-report keeps long-running report output outside the project.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { ALL_PRODUCTS } from "../src/data";
+import { readEudamedBulk, EUDAMED_BULK_URL } from "./eudamedBulk";
 import { COMPANIES } from "../src/data/companies";
 import type { ProductDetails } from "../src/types/productDetails";
 import {
@@ -27,18 +30,24 @@ import {
   type DatalakeUdiRecord,
   type UdiMatch,
 } from "../src/utils/eudamedMatch";
-import { diffRegistry, mergeRegistry, nextSnapshotDate, type RegistryMap } from "../src/utils/eudamedRefresh";
+import { diffRegistry, mergeRegistry, nextSnapshotDate, getReconfirmedRefreshIds, type RegistryMap } from "../src/utils/eudamedRefresh";
 
 const API = "https://api.datalake.sante.service.ec.europa.eu/eudamed";
 const API_VERSION = "v1.0";
-const OUT_JSON = resolve("src/data/eudamed/udiVerified.json");
-const OUT_DIR = resolve("docs/audits/eudamed");
+const EXISTING_JSON = resolve("src/data/eudamed/udiVerified.json");
+let OUT_JSON = EXISTING_JSON;
+let OUT_DIR = resolve("docs/audits/eudamed");
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const args = process.argv.slice(2);
 const value = (name: string): string | undefined =>
   args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3).replace(/^"|"$/g, "");
 const dryRun = args.includes("--dry-run");
+OUT_DIR = resolve(value("out-dir") ?? OUT_DIR);
+OUT_JSON = resolve(value("registry-out") ?? EXISTING_JSON);
+const bulkFile = value("bulk-file");
+let bulkRecords: DatalakeUdiRecord[] | undefined;
+const sourceUrlForDevice = (basicUdi: string): string => bulkFile ? EUDAMED_BULK_URL : buildUrl("udi", { BASIC_UDI: basicUdi });
 const onlyCompany = value("company")?.toLowerCase();
 const reportSuffix = onlyCompany ? `-${onlyCompany.replace(/[^a-z0-9]+/g, "-")}` : "";
 const delayMs = Number(value("delay") ?? "250") || 250;
@@ -128,11 +137,16 @@ const buildUrl = (path: string, params: Record<string, string>): string => {
 };
 
 async function getAll<T>(url: string): Promise<T[]> {
+  const query = new URL(url);
+  if (bulkRecords && query.pathname.endsWith("/udi")) {
+    return bulkRecords.filter(record => (!query.searchParams.has("MF_SRN") || record.MF_SRN === query.searchParams.get("MF_SRN"))
+      && (!query.searchParams.has("BASIC_UDI") || record.BASIC_UDI === query.searchParams.get("BASIC_UDI"))) as T[];
+  }
   const rows: T[] = [];
   let next: string | undefined = url;
   while (next) {
     await sleep(delayMs);
-    const res = await fetch(next, { headers: { Accept: "application/json" } });
+    const res = await fetch(next, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${next}`);
     const body = (await res.json()) as { value?: T[]; "@odata.nextLink"?: string; nextLink?: string };
     rows.push(...(body.value ?? []));
@@ -154,6 +168,7 @@ async function resolveSrns(company: (typeof COMPANIES)[number]): Promise<ActorRe
     found.set(company.eudamed.srn, { ACTOR_ID: company.eudamed.srn, NAME: company.eudamed.registeredName });
   }
   for (const k of KNOWN_SRNS[company.name] ?? []) found.set(k.srn, { ACTOR_ID: k.srn, NAME: k.name });
+  if (bulkRecords && found.size) return [...found.values()];
   for (const name of nameVariants(company)) {
     const actors = await getAll<ActorRecord>(buildUrl("actors", { NAME: name }));
     for (const a of actors) if (a.ACTOR_ID && isManufacturerSrn(a.ACTOR_ID)) found.set(a.ACTOR_ID, a);
@@ -199,6 +214,16 @@ interface VerifiedEntry {
 }
 
 async function main() {
+  if (bulkFile) {
+    const expectedBytes = Number(value("expected-bytes"));
+    if (!expectedBytes || statSync(bulkFile).size !== expectedBytes) throw new Error("Bulk file must match the complete download's Content-Range byte count (--expected-bytes)");
+    const srns = new Set([...COMPANIES.flatMap(c => c.eudamed?.srn ? [c.eudamed.srn] : []), ...Object.values(KNOWN_SRNS).flat().map(a => a.srn)]);
+    const basicUdis = new Set([...CONFIRMED_REGISTRATIONS.map(r => r.basicUdi), ...CONFIRMED_CANDIDATES.map(r => r.basicUdi)]);
+    const snapshot = await readEudamedBulk(bulkFile, srns, basicUdis);
+    if (snapshot.scanned < 1000000) throw new Error("Incomplete or unexpected EUDAMED bulk snapshot; previous records kept");
+    bulkRecords = snapshot.records;
+    console.log(`Complete bulk scan: ${snapshot.scanned} devices; ${bulkRecords.length} relevant records`);
+  }
   const verified: Record<string, VerifiedEntry[]> = {};
   const refreshedIds = new Set<string>();
   let udiLookupSucceeded = false;
@@ -225,7 +250,8 @@ async function main() {
     report.push(`## ${company.name}`);
     if (actors.length === 0) {
       report.push("- No manufacturer SRN found by exact legal name.\n");
-      for (const p of ALL_PRODUCTS) if (p.id && company.productIds.includes(p.id)) refreshedIds.add(p.id);
+      skipped.push(company.name);
+      report.push("- Device coverage not verified; previous records kept.");
       continue;
     }
     report.push(`- SRN: ${actors.map((a) => `${a.ACTOR_ID} (${a.NAME ?? "?"})`).join("; ")}`);
@@ -246,7 +272,10 @@ async function main() {
       udiLookupSucceeded = true;
       report.push(`- ${actor.ACTOR_ID}: ${records.length} UDI-DI records`);
       for (const product of products) {
-        const matches: UdiMatch[] = matchUdiRecords(productNames(product), records);
+        const previousRecords = existsSync(EXISTING_JSON) ? (JSON.parse(readFileSync(EXISTING_JSON, "utf8")).products?.[product.id] ?? []) as VerifiedEntry[] : [];
+        const matches: UdiMatch[] = matchUdiRecords(productNames(product), records).sort((a, b) =>
+          Number(previousRecords.some(p => p.basicUdi === b.record.BASIC_UDI && p.primaryDi === b.record.PRIMARY_DI)) - Number(previousRecords.some(p => p.basicUdi === a.record.BASIC_UDI && p.primaryDi === a.record.PRIMARY_DI))
+        );
         if (matches.length === 0) continue;
         const seen = new Set<string>();
         for (const m of matches) {
@@ -275,7 +304,7 @@ async function main() {
             registeredTradeName: m.record.TRADE_NAME ?? m.record.DEVICE_NAME ?? undefined,
             manufacturerSrn: actor.ACTOR_ID,
             manufacturerName: m.record.MF_NAME ?? actor.NAME,
-            sourceUrl: buildUrl("udi", { BASIC_UDI: m.record.BASIC_UDI! }),
+            sourceUrl: sourceUrlForDevice(m.record.BASIC_UDI!),
             lastVerified: TODAY,
           });
         }
@@ -301,7 +330,9 @@ async function main() {
     } catch {
       /* handled below */
     }
-    const record = records.find((r) => r.BASIC_UDI === association.basicUdi && r.MF_SRN === association.manufacturerSrn);
+    const previousPrimary = existsSync(EXISTING_JSON) ? JSON.parse(readFileSync(EXISTING_JSON, "utf8")).products?.[association.productId]?.find((r: VerifiedEntry) => r.basicUdi === association.basicUdi)?.primaryDi : undefined;
+    const candidates = records.filter(r => r.BASIC_UDI === association.basicUdi && r.MF_SRN === association.manufacturerSrn);
+    const record = candidates.find(r => r.PRIMARY_DI === previousPrimary) ?? candidates[0];
     if (!record) {
       refreshedIds.delete(association.productId);
       delete verified[association.productId];
@@ -319,17 +350,19 @@ async function main() {
       manufacturerSrn: association.manufacturerSrn,
       manufacturerName: record.MF_NAME ?? undefined,
       registrationNote: association.registrationNote,
-      sourceUrl,
+      sourceUrl: sourceUrlForDevice(association.basicUdi),
       lastVerified: TODAY,
     }];
     report.push(`- [editor-confirmed] ${product.name} ↔ "${record.TRADE_NAME ?? record.DEVICE_NAME}" · Basic UDI-DI ${association.basicUdi}. ${association.registrationNote}`);
   }
 
-  const previousFile = existsSync(OUT_JSON) ? JSON.parse(readFileSync(OUT_JSON, "utf8")) : {};
+  const previousFile = existsSync(EXISTING_JSON) ? JSON.parse(readFileSync(EXISTING_JSON, "utf8")) : {};
   const previous: RegistryMap = previousFile.products ?? {};
   // Snapshot date advances only when at least one lookup actually succeeded.
   const generatedOn = nextSnapshotDate(udiLookupSucceeded, previousFile.generatedOn, TODAY);
-  const next = mergeRegistry(previous, verified as RegistryMap, refreshedIds);
+  const reconfirmedIds = getReconfirmedRefreshIds(previous, verified as RegistryMap, refreshedIds);
+  for (const id of refreshedIds) if (!reconfirmedIds.has(id)) skipped.push(`${id} (association not reconfirmed; original verification date retained)`);
+  const next = mergeRegistry(previous, verified as RegistryMap, reconfirmedIds);
   const changes = diffRegistry(previous, next);
   const changeLines = changes.length
     ? changes.map((c) => `- [${c.kind}] ${c.productId}: ${c.detail}`)
@@ -337,14 +370,14 @@ async function main() {
   report.push("## Changes to product pages", "", ...changeLines, "");
   if (skipped.length) report.push("## Skipped (previous records kept)", "", ...skipped.map((s) => `- ${s}`), "");
   const total = Object.keys(next).length;
-  report.splice(5, 0, `**Products with an exact EUDAMED match: ${total}**`, "");
+  report.splice(5, 0, `**Products with registry details (exact, editor-confirmed or retained): ${total}**`, "");
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(resolve(OUT_DIR, `datalake-verification-${TODAY}${reportSuffix}.md`), report.join("\n"));
   writeFileSync(resolve(OUT_DIR, `datalake-verification-${TODAY}${reportSuffix}.csv`), csv.join("\n"));
   console.log(["Changes:", ...changeLines].join("\n"));
   if (skipped.length) console.log(`Skipped (previous kept): ${skipped.join(", ")}`);
   if (!dryRun) {
-    mkdirSync(resolve("src/data/eudamed"), { recursive: true });
+    mkdirSync(resolve(OUT_JSON, ".."), { recursive: true });
     writeFileSync(OUT_JSON, JSON.stringify({ generatedOn, products: next }, null, 2) + "\n");
   } else {
     console.log("Dry run: product pages not updated.");

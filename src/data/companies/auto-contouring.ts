@@ -24,6 +24,15 @@ export const AUTO_CONTOURING_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "ai-medical",
+    "eudamed": {
+      "srn": "CH-MF-000026860",
+      "registeredName": "AI Medical AG",
+      "role": "Manufacturer",
+      "country": "CH",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?format=json&api-version=v1.0&ACTOR_ID=CH-MF-000026860",
+      "lastVerified": "2026-12-20"
+    },
     "name": "AI Medical",
     "description": "Developers of AI-powered solutions for medical imaging and radiation oncology.",
     "website": "https://www.ai-medical.ch/",
@@ -133,6 +142,15 @@ export const AUTO_CONTOURING_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "mim-software",
+    "eudamed": {
+      "srn": "US-MF-000007063",
+      "registeredName": "MIM Software Inc.",
+      "role": "Manufacturer",
+      "country": "US",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?format=json&api-version=v1.0&ACTOR_ID=US-MF-000007063",
+      "lastVerified": "2026-12-20"
+    },
     "name": "MIM Software",
     "description": "Provider of medical imaging software for radiation oncology and other specialties. Now part of GE Healthcare.",
     "website": "https://www.mimsoftware.com/",
@@ -143,6 +161,15 @@ export const AUTO_CONTOURING_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "mirada-medical",
+    "eudamed": {
+      "srn": "GB-MF-000008724",
+      "registeredName": "Mirada Medical Limited",
+      "role": "Manufacturer",
+      "country": "UK",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?format=json&api-version=v1.0&ACTOR_ID=GB-MF-000008724",
+      "lastVerified": "2026-12-20"
+    },
     "name": "Mirada Medical",
     "description": "Leaders in medical imaging software solutions with focus on AI-powered contouring.",
     "website": "https://mirada-medical.com",
@@ -288,6 +315,15 @@ export const AUTO_CONTOURING_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "medcom",
+    "eudamed": {
+      "srn": "DE-MF-000020585",
+      "registeredName": "MedCom Gesellschaft für medizinische Bildverarbeitung mbH",
+      "role": "Manufacturer",
+      "country": "DE",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?format=json&api-version=v1.0&ACTOR_ID=DE-MF-000020585",
+      "lastVerified": "2026-12-20"
+    },
     "name": "MedCom",
     "description": "German medical software company providing the ProSoma RT toolkit including the Dart AI segmentation engine.",
     "website": "https://www.medcom-online.de/",

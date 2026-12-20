@@ -7,6 +7,7 @@ import { isEfficacyLevelCode, isLegacyImpactCode } from "../src/data/evidence-im
 import { computeProductEvidenceScore } from "../src/utils/evidenceScoring";
 import { isPipelineProduct } from "../src/utils/productFilters";
 import type { ProductDetails } from "../src/types/productDetails";
+import { lookupCrossref, withDoiFallback } from "./publicationLookup";
 
 type Role = "Identity" | "Inclusion" | "Regulatory" | "Technical" | "Structures" | "Evidence" | "Transparency" | "Cross-check";
 interface Finding { id: string; role: Role; field: string; severity: "error" | "warn" | "info"; observation: string; suggestedFix: string }
@@ -14,7 +15,6 @@ interface SourceCheck { url: string; status?: number; finalUrl?: string; title?:
 interface PublicationCheck { key: string; requestedTitle?: string; title?: string; doi?: string; pmid?: string; abstract?: string; journal?: string; year?: string; authorString?: string; sourceUrl: string; error?: string; titleSimilarity?: number }
 interface EpmcResult { title?: string; doi?: string; id?: string; abstractText?: string; journalTitle?: string; pubYear?: string; authorString?: string }
 interface EpmcResponse { resultList?: { result?: EpmcResult[] } }
-interface CrossrefResponse { message?: { title?: string[]; abstract?: string; author?: Array<{given?: string; family?: string}>; "container-title"?: string[] } }
 
 const OUTPUT = process.argv.find(a => a.startsWith("--out="))?.slice(6) ?? "/tmp/product-review";
 const NETWORK = process.argv.includes("--network");
@@ -33,6 +33,11 @@ function sourceRegistry(folder: string, registry = new Map<string, string[]>()):
         && ts.isObjectLiteralExpression(node.parent)
         && node.parent.properties.some(property => ts.isPropertyAssignment(property) && property.name.getText(ast) === "category")) {
         const id = node.initializer.text;
+        registry.set(id, [...(registry.get(id) ?? []), path.replace(`${process.cwd()}/`, "")]);
+      }
+      if (ts.isCallExpression(node) && node.expression.getText(ast) === "application"
+        && node.arguments[1] && ts.isStringLiteral(node.arguments[1])) {
+        const id = node.arguments[1].text;
         registry.set(id, [...(registry.get(id) ?? []), path.replace(`${process.cwd()}/`, "")]);
       }
       ts.forEachChild(node, visit);
@@ -57,7 +62,7 @@ function staticReview(product: ProductDetails, registry: Map<string, string[]>):
   if ((p.secondaryCategories?.length ?? 0) > 3 || p.secondaryCategories?.some(category => !categories.includes(category) || category === p.category)) add(p.id, "Identity", "secondaryCategories", "warn", "Secondary category list violates documented constraints");
   if (files.length > 1) add(p.id, "Cross-check", "id", "warn", `Multiple source definitions (may be unused or archived): ${files.join(", ")}`);
   if (p.logoUrl?.startsWith("/") && !existsSync(resolve("public", p.logoUrl.slice(1)))) add(p.id, "Identity", "logoUrl", "error", `Missing local logo ${p.logoUrl}`);
-  if (!COMPANIES.some(c => c.name === p.company)) add(p.id, "Cross-check", "company", "warn", `Company label does not exactly match registry; check legal-name aliases before calling it missing: ${p.company}`);
+  if (!COMPANIES.some(c => c.productIds.includes(p.id))) add(p.id, "Cross-check", "company", "error", `No company portfolio contains ${p.id}; manufacturer display labels are not ownership IDs`);
   if (p.usesAI === false && !p.monitorsAIProducts?.length) add(p.id, "Inclusion", "usesAI", "warn", "No AI use or explicit monitored-AI product list; check task-specific exception");
   const fda = typeof p.regulatory?.fda === "object" ? p.regulatory.fda : undefined;
   if (fda?.status === "510k_cleared" && !fda.clearanceNumber) add(p.id, "Regulatory", "regulatory.fda.clearanceNumber", "warn", "510(k) cleared but structured clearance number missing");
@@ -88,6 +93,7 @@ function staticReview(product: ProductDetails, registry: Map<string, string[]>):
 }
 
 async function fetchPublic(url: string): Promise<Response> {
+  if (new URL(url).hostname === "api.crossref.org") await new Promise(resolve => setTimeout(resolve, 250));
   return fetch(url, {signal: AbortSignal.timeout(12000), headers: {"User-Agent": "DLinRT-catalogue-review/1.0", Accept: "application/json,text/html;q=0.8,*/*;q=0.5"}});
 }
 
@@ -122,20 +128,21 @@ async function checkPublication(paper: NonNullable<ProductDetails["keyPapers"]>[
   const key = paper.doi?.toLowerCase() ?? `pmid:${paper.pmid}`;
   const query = paper.doi ? `DOI:"${paper.doi}"` : paper.pmid?.startsWith("PMC") ? `PMCID:${paper.pmid}` : `EXT_ID:${paper.pmid} AND SRC:MED`;
   const sourceUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&resultType=core&pageSize=1`;
-  try {
-    const response = await fetchPublic(sourceUrl);
-    if (!response.ok) throw new Error(`Europe PMC HTTP ${response.status}`);
-    const data = await response.json() as EpmcResponse;
-    const result = data.resultList?.result?.[0];
-    if (result) return {key, requestedTitle: paper.title, title: result.title, doi: result.doi, pmid: result.id, abstract: result.abstractText, journal: result.journalTitle, year: result.pubYear, authorString: result.authorString, sourceUrl, titleSimilarity: paper.title && result.title ? titleSimilarity(paper.title, result.title) : undefined};
-    if (!paper.doi) return {key, requestedTitle: paper.title, sourceUrl, error: "PMID not found"};
-    const crossrefUrl = `https://api.crossref.org/works/${encodeURIComponent(paper.doi)}`;
-    const crossref = await fetchPublic(crossrefUrl);
-    if (!crossref.ok) return {key, requestedTitle: paper.title, sourceUrl: crossrefUrl, error: `Crossref HTTP ${crossref.status}; Europe PMC not found`};
-    const metadata = (await crossref.json() as CrossrefResponse).message;
-    const title = metadata?.title?.[0];
-    return {key, requestedTitle: paper.title, title, doi: paper.doi, abstract: metadata?.abstract, journal: metadata?.["container-title"]?.[0], authorString: metadata?.author?.map(a => `${a.given ?? ""} ${a.family ?? ""}`.trim()).join(", "), sourceUrl: crossrefUrl, titleSimilarity: paper.title && title ? titleSimilarity(paper.title, title) : undefined};
-  } catch (error) {return {key, requestedTitle: paper.title, sourceUrl, error: error instanceof Error ? error.message : String(error)};}
+  return withDoiFallback<PublicationCheck>(async () => {
+    try {
+      const response = await fetchPublic(sourceUrl);
+      if (!response.ok) throw new Error(`Europe PMC HTTP ${response.status}`);
+      const data = await response.json() as EpmcResponse;
+      const result = data.resultList?.result?.[0];
+      if (!result) return { key, requestedTitle: paper.title, sourceUrl, error: "Europe PMC record not found" };
+      return { key, requestedTitle: paper.title, title: result.title, doi: result.doi, pmid: result.id, abstract: result.abstractText, journal: result.journalTitle, year: result.pubYear, authorString: result.authorString, sourceUrl, titleSimilarity: paper.title && result.title ? titleSimilarity(paper.title, result.title) : undefined };
+    } catch (error) {
+      return { key, requestedTitle: paper.title, sourceUrl, error: error instanceof Error ? error.message : String(error) };
+    }
+  }, async () => {
+    const result = await lookupCrossref(paper.doi!, fetchPublic);
+    return { ...result, key, doi: paper.doi, requestedTitle: paper.title, titleSimilarity: paper.title && result.title ? titleSimilarity(paper.title, result.title) : undefined };
+  }, Boolean(paper.doi));
 }
 
 async function searchProductLiterature(product: ProductDetails) {
@@ -167,6 +174,6 @@ if (NETWORK) {
   await Promise.all([
     parallelMap(ALL_PRODUCTS, 6, searchProductLiterature).then(results => { writeFileSync(resolve(OUTPUT, "research-fresh-searches.json"), JSON.stringify(results, null, 2)); console.log(`Fresh literature name queries: ${results.length}; unverified new-name hits: ${results.reduce((count, item) => count + item.candidates.length, 0)}`); }),
     parallelMap(websites, 8, checkWebsite).then(results=>{writeFileSync(resolve(OUTPUT,"website-checks.json"),JSON.stringify(results,null,2));console.log(`Websites: ${results.filter(r=>r.status && r.status<400).length}/${results.length} accessible; failures need manual verification`);}),
-    parallelMap([...papers.values()], 6, checkPublication).then(results=>{writeFileSync(resolve(OUTPUT,"publication-checks.json"),JSON.stringify(results,null,2));console.log(`Publications: ${results.filter(r=>r.title).length}/${results.length} retrieved; ${results.filter(r=>r.abstract).length} abstracts; ${results.filter(r=>r.titleSimilarity!==undefined && r.titleSimilarity<0.45).length} title mismatch flags`);})
+    parallelMap([...papers.values()], 1, checkPublication).then(results=>{writeFileSync(resolve(OUTPUT,"publication-checks.json"),JSON.stringify(results,null,2));console.log(`Publications: ${results.filter(r=>r.title).length}/${results.length} retrieved; ${results.filter(r=>r.abstract).length} abstracts; ${results.filter(r=>r.titleSimilarity!==undefined && r.titleSimilarity<0.45).length} title mismatch flags`);})
   ]);
 }

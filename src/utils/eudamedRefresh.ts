@@ -38,3 +38,8 @@ export function nextSnapshotDate(deviceLookupSucceeded: boolean, previousDate: s
   if (deviceLookupSucceeded) return today;
   return previousDate ?? today;
 }
+
+/** An unmatched old association is unresolved, not proof of deregistration. */
+export function getReconfirmedRefreshIds(previous: RegistryMap, fresh: RegistryMap, requestedIds: Iterable<string>): Set<string> {
+  return new Set([...requestedIds].filter(id => !previous[id]?.length || Boolean(fresh[id]?.length)));
+}

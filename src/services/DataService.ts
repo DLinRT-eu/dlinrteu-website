@@ -15,6 +15,7 @@ import {
 import { transformTaskData, transformLocationData, transformModalityData, transformStructureData, transformStructureTypeData } from "@/utils/chartDataTransformation";
 import { resolveProductId } from '@/utils/productAliases';
 import { isDiscontinuedProduct } from '@/utils/productLifecycle';
+import { getCurrentPortfolioCompanies, getPortfolioProducts } from '@/utils/companyPortfolio';
 
 /**
  * Helper function to check if a product matches a task/category
@@ -284,6 +285,10 @@ class DataService {
     );
   }
 
+  getCurrentCompaniesWithProducts(): CompanyDetails[] {
+    return getCurrentPortfolioCompanies(COMPANIES, ALL_PRODUCTS);
+  }
+
   // News methods
   getAllNews(): NewsItem[] {
     return NEWS_ITEMS;
@@ -396,7 +401,7 @@ class DataService {
     // Dashboard chart data using transformation utilities
     const taskData = transformTaskData(products, products, "all", "products");
     const companyData = companies.map(company => {
-      const companyProducts = products.filter(p => p.company === company.name);
+      const companyProducts = getPortfolioProducts(company, products);
       return {
         name: company.name,
         value: companyProducts.length,

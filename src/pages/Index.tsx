@@ -44,7 +44,7 @@ const Index = () => {
         scoredSources: sources.scored,
         totalSources: sources.total,
         productCount: uniqueProducts.length,
-        companyCount: dataService.getAllCompaniesWithProducts().length,
+        companyCount: dataService.getCurrentCompaniesWithProducts().length,
       });
       const counts = new Map<string, number>();
       uniqueProducts.forEach(p => {

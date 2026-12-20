@@ -17,6 +17,15 @@ export const RADIOTHERAPY_EQUIPMENT_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "accuray",
+    "eudamed": {
+      "srn": "US-MF-000010238",
+      "registeredName": "Accuray Incorporated",
+      "role": "Manufacturer",
+      "country": "US",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?format=json&api-version=v1.0&ACTOR_ID=US-MF-000010238",
+      "lastVerified": "2026-12-20"
+    },
     "name": "Accuray®",
     "description": "Developer of radiotherapy systems (including the CyberKnife® System and Radixact® Treatment Delivery System) with AI-enhanced imaging and motion-tracking capabilities such as Synchrony®.",
     "website": "https://www.accuray.com/",
@@ -55,6 +64,15 @@ export const RADIOTHERAPY_EQUIPMENT_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "brainlab",
+    "eudamed": {
+      "srn": "DE-MF-000006183",
+      "registeredName": "Brainlab SE",
+      "role": "Manufacturer",
+      "country": "DE",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?format=json&api-version=v1.0&ACTOR_ID=DE-MF-000006183",
+      "lastVerified": "2026-12-20"
+    },
     "name": "Brainlab",
     "description": "Global leader in software-driven medical technology providing AI-powered solutions for neurosurgery and radiation oncology, including automated segmentation and treatment planning.",
     "website": "https://www.brainlab.com/",

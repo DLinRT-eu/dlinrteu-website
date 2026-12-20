@@ -23,7 +23,7 @@ const publications = load<Publication[]>("publication-checks.json");
 const websites = load<Website[]>("website-checks.json");
 const research = readdirSync(input).filter(name => /^research-.*\.json$/.test(name)).flatMap(name => load<Research[]>(name));
 const roles = ["Identity", "Inclusion", "Regulatory", "Technical", "Structures", "Evidence", "Transparency", "Cross-check"];
-const proposals: Record<string, Proposal> = {
+const historicalProposals: Record<string, Proposal> = {
   "varian-eclipse-ai-contouring": { E: "E0", L: "L1c", doi: "10.1016/j.adro.2023.101177", rationale: "Both scored citations evaluate other contouring systems: Pera evaluates Siemens syngo.via; Wang evaluates anonymized third-party tools hosted alongside Eclipse. A predicate/reference-device relationship is not direct validation of AI Contouring VA10A. Retain as unscored indirect context; proposed L1c is provisional descriptive fallback, not demonstrated clinical efficacy. Keep R unchanged pending reviewer assessment." },
   "ge-auto-segmentation": { E: "E0", L: "L1c", doi: "10.3390/cancers15245735", rationale: "PMC10741804 is Hoque et al., PMID 38136281, evaluating Limbus Contour v1.0.18, not GE Auto Segmentation. Remove the misattributed scored paper. Existing GE notes already state E0; L1c is a provisional descriptive fallback only. FDA validation must remain distinguished from peer-reviewed evidence; keep R unchanged." },
   "elekta-iris": { E: "E0", L: "L1c", rationale: "No attributable peer-reviewed study confirmed in this targeted pass; existing E1 contradicts its own E0/no-publication explanation. FDA/system validation and vendor performance claims alone support E0. Proposed L1c is descriptive/provisional, not measured clinical benefit; R unchanged for separate qualitative review." },
@@ -31,6 +31,11 @@ const proposals: Record<string, Proposal> = {
   "philips-mrcat-head-and-neck": { E: "E1", L: "L2", doi: "10.1016/j.zemedi.2025.01.003", rationale: "Buschmann directly studies 10 H&N patients in one retrospective cohort with dosimetric/geometric endpoints (L2). MESCAL studies brain/pelvis only: remove its scores for this H&N product or keep unscored indirect commissioning context. Vendor multicentre V&V is not itself peer-reviewed H&N evidence. Retain R unchanged pending separate assessment." },
   "philips-precise-image": { E: "E1", L: "L2", doi: "10.21037/jmai-2025-173", rationale: "Exact DOI resolves in Crossref to the named Liu model-validation study; do not replace it with an unrelated search-result DOI. Obtain publisher full text to confirm patient count/year/affiliations and finalize its provisional score. The available record describes image-quality/dose endpoints, not measured human workflow. L2 proposal conditional on full-text verification; E1 and R unchanged." },
 };
+
+const proposalsFile = process.argv.find(arg => arg.startsWith("--proposals="))?.slice(12);
+const proposals: Record<string, Proposal> = proposalsFile
+  ? JSON.parse(readFileSync(proposalsFile, "utf8")) as Record<string, Proposal>
+  : baseline.date === "2026-10-15" ? historicalProposals : {};
 
 const findings: Finding[] = baseline.findings.filter(f => f.observation !== "No static finding; external-source review still required");
 const add = (id: string, role: string, field: string, severity: string, observation: string, suggestedFix: string) => findings.push({ id, role, field, severity, observation, suggestedFix });
@@ -49,7 +54,7 @@ for (const p of ALL_PRODUCTS) {
   }
   if (proposals[p.id]) add(p.id, "Evidence", "rescoring", "warn", proposals[p.id].rationale, "Separate correction pass; reviewer-check source attribution and score notes first");
   const searches = research.filter(item => item.id === p.id).flatMap(item => item.queries ?? []).filter(isExternalSearch);
-  if (!searches.length) add(p.id, "Evidence", "fresh-literature-search", "warn", "No durable product-specific fresh-search log was available to the compiler; existing DOI/PMID metadata retrieval is complete but does not establish literature-search coverage.", "Run or recover a targeted vendor and literature search before marking the full source review complete");
+  if (!searches.length) add(p.id, "Evidence", "fresh-literature-search", "warn", "No durable product-specific fresh-search log was available to the compiler; existing DOI/PMID lookup does not establish literature-search coverage.", "Run or recover a targeted vendor and literature search before marking the full source review complete");
   for (const role of roles) {
     if (findings.some(f => f.id === p.id && f.role === role)) continue;
     if (role === "Structures" && p.category !== "Auto-Contouring" && !p.supportedStructures?.length) {
@@ -68,7 +73,7 @@ const logIds = new Set(research.filter(item => item.queries?.some(isExternalSear
 const report: string[] = [
   `# Product Audit Report — ${baseline.date}`,
   "",
-  `- Scope: all ${ALL_PRODUCTS.length} live catalogue records (${baseline.activeCount} non-Pipeline, ${baseline.pipelineCount} Pipeline); archived/examples excluded. The bundled enumerator lists 104 source files, not 104 active products; unused definitions and relationship IDs do not equal live entries.`,
+  `- Scope: all ${ALL_PRODUCTS.length} live catalogue records (${baseline.activeCount} non-Pipeline, ${baseline.pipelineCount} Pipeline); archived/examples excluded. Source files, unused definitions and relationship IDs do not equal live entries.`,
   `- Findings: ${counts.error} errors, ${counts.warn} warnings, ${counts.info} information rows; one CSV row per Markdown finding.`,
   `- Source retrieval: ${publications.filter(p => p.title).length}/${publications.length} distinct DOI/PMID records; ${publications.filter(p => p.abstract).length} abstracts. Vendor URLs: ${websites.filter(p => p.status && p.status < 400).length}/${websites.length} accessible on this run. Failures may reflect blocking, not retirement.`,
   `- Durable product-specific fresh-search logs: ${logIds.size}/${ALL_PRODUCTS.length}. Targeted, timeboxed public searches only; not an exhaustive systematic review.`,
@@ -78,11 +83,7 @@ const report: string[] = [
   "",
   "## Priority worklist",
   "",
-  "1. Eclipse and GE: investigate/remove misattributed direct evidence; keep predicate, hosting and vendor relationships separate from product validation.",
-  "2. MRCAT Head and Neck: MESCAL brain/pelvis cannot support H&N scores; Buschmann cohort is 13 brain + 10 H&N, with L2 endpoints.",
-  "3. Precise Image: exact DOI jmai-2025-173 is registered; a contradictory earlier search suggestion is rejected. Publisher/full-text verification is needed before replacing the DOI or finalizing provisional scores.",
-  "4. Iris: E1 conflicts with its own no-publication/E0 notes. FDA K252188 is system-level clearance; no standalone Iris clearance should be invented.",
-  "5. ARTAssistant / AccuContour 4.0: distinct FDA leads; sCT generation versus contouring on sCT must not be conflated. Establish MOZI relationship and primary IFU before adding another record.",
+  ...Object.entries(proposals).map(([id, proposal], index) => `${index + 1}. ${id}: ${proposal.rationale}`),
   "",
 ];
 const rescoreRows: unknown[][] = [["id", "current_E", "current_I", "current_R", "proposed_E", "proposed_I", "proposed_R", "strongest_paper_doi", "search_date", "rationale"]];
@@ -101,7 +102,7 @@ for (const p of ALL_PRODUCTS) {
   for (const paper of p.keyPapers ?? []) {
     const key = paper.doi?.toLowerCase() ?? `pmid:${paper.pmid}`;
     const result = publications.find(item => item.key === key);
-    if (result) report.push(`- ${md(result.title ?? paper.title ?? key)}: ${result.doi ? `https://doi.org/${result.doi}` : result.sourceUrl} (${result.abstract ? "abstract retrieved" : "metadata only"}; retrieved ${baseline.date}).`);
+    if (result) report.push(`- ${md(result.title ?? paper.title ?? key)}: ${result.doi ? `https://doi.org/${result.doi}` : result.sourceUrl} (${result.error ? `retrieval failed: ${result.error}` : result.abstract ? "abstract retrieved" : "metadata only"}; checked ${baseline.date}).`);
   }
   for (const item of research.filter(item => item.id === p.id)) {
     for (const q of item.queries ?? []) {

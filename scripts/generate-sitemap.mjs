@@ -86,16 +86,9 @@ const productEntries = [...ALL_PRODUCTS]
     priority: "0.6",
   }));
 
-const companiesWithProducts = new Set(
-  ALL_PRODUCTS.map((product) => product.companyId).filter(Boolean)
-);
-for (const company of COMPANIES) {
-  if (ALL_PRODUCTS.some((product) => product.company === company.name)) {
-    companiesWithProducts.add(company.id);
-  }
-}
-
-const companyEntries = COMPANIES.filter((company) => companiesWithProducts.has(company.id))
+const companyEntries = COMPANIES.filter(company =>
+  ALL_PRODUCTS.some(product => company.productIds.includes(product.id))
+)
   .map((company) => company.id)
   .sort()
   .map((id) => ({ loc: `/products/company/${id}`, priority: "0.5" }));
