@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { markNewsletterInvitePending } from '@/utils/newsletterInvite';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -244,19 +245,8 @@ export default function Auth() {
             console.warn('Newsletter subscription failed (non-blocking):', newsletterErr);
           }
         } else if (newUserId) {
-          // No opt-in: send a one-time consent invite with a confirmation link.
-          try {
-            await supabase.functions.invoke('send-newsletter-consent-invite', {
-              body: {
-                userId: newUserId,
-                email: validation.email,
-                firstName: validation.firstName,
-                lastName: validation.lastName,
-              },
-            });
-          } catch (inviteErr) {
-            console.warn('Newsletter consent invite failed (non-blocking):', inviteErr);
-          }
+          // No opt-in: a one-time consent invite is sent after the address is verified.
+          markNewsletterInvitePending(validation.email);
         }
         setSuccessMessage('Account created! Please check your email to verify your account.');
         // Clear form

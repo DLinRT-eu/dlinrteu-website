@@ -17,7 +17,7 @@ verify_jwt = false  # Public unsubscribe link (uses token)
 verify_jwt = false  # Public confirmation link (uses signed token)
 
 [functions.send-newsletter-consent-invite]
-verify_jwt = false  # Called right after signup; rate-limited, signed-token confirm link
+verify_jwt = false  # JWT validated in code via getUser(); verified account, own address only
 
 [functions.rss-feed]
 verify_jwt = false  # Public RSS feed

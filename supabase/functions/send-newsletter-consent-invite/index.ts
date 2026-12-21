@@ -1,8 +1,8 @@
 import { resendFetch } from "../_shared/resend-send.ts";
 // Supabase Edge Function: send-newsletter-consent-invite
-// Called right after account signup when the user did NOT tick the newsletter
-// checkbox. Creates a pending (unsubscribed) subscriber row and emails a
-// signed confirmation link; opening the link activates the subscription via
+// Called by a signed-in, email-verified new account that did NOT tick the
+// newsletter checkbox at signup. Emails that account's own address a signed
+// confirmation link; opening the link activates the subscription via
 // confirm-newsletter-resubscribe. Best-effort: never blocks account creation.
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
@@ -73,6 +73,7 @@ function checkRateLimit(ip: string): boolean {
 }
 
 const MIN_RESPONSE_MS = 1500;
+const INVITE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 const handler = async (req: Request): Promise<Response> => {
   const started = Date.now();
@@ -105,69 +106,48 @@ const innerHandler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const rawBody = await req.text();
-    if (rawBody.length > 5000) {
-      return new Response(
-        JSON.stringify({ error: "Payload too large" }),
-        { status: 413, headers: { "Content-Type": "application/json", ...corsHeaders } },
-      );
-    }
-    let body: { userId?: string; firstName?: string; lastName?: string; email?: string };
-    try {
-      body = JSON.parse(rawBody);
-    } catch {
-      return new Response(
-        JSON.stringify({ error: "Invalid JSON" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } },
-      );
-    }
-    const { userId, firstName, lastName, email } = body;
-    const isValidUserId = typeof userId === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId);
-    const isValidEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!isValidUserId || !firstName?.trim() || !lastName?.trim() || !isValidEmail ||
-        firstName.length > 100 || lastName.length > 100 || (email as string).length > 255) {
-      return new Response(
-        JSON.stringify({ error: "firstName, lastName and a valid email are required" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } },
-      );
-    }
+    const json = (body: unknown, status: number) => new Response(
+      JSON.stringify(body),
+      { status, headers: { "Content-Type": "application/json", ...corsHeaders } },
+    );
 
-    const escapeHtml = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-    const safeFirst = escapeHtml(firstName);
+    // Only a signed-in account with a verified address may request an invite,
+    // and it is only ever sent to that account's own address.
+    const authHeader = req.headers.get("authorization") ?? "";
+    const jwt = authHeader.replace(/^Bearer\s+/i, "");
+    if (!jwt) return json({ error: "Authentication required" }, 401);
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     );
 
-    const normalizedEmail = (email as string).toLowerCase();
+    const { data: userData, error: userError } = await supabase.auth.getUser(jwt);
+    const authUser = userData?.user;
+    if (userError || !authUser?.email) return json({ error: "Authentication required" }, 401);
+    if (!authUser.email_confirmed_at) return json({ error: "Email address not verified" }, 403);
+
+    const genericOk = () => json({ success: true, message: "If eligible, a confirmation email has been sent" }, 200);
+
+    // One-time invite for new accounts only; older accounts are never emailed.
+    const createdAt = Date.parse(authUser.created_at ?? "");
+    if (!Number.isFinite(createdAt) || Date.now() - createdAt > INVITE_WINDOW_MS) return genericOk();
+
+    const normalizedEmail = authUser.email.toLowerCase();
+    const meta = (authUser.user_metadata ?? {}) as Record<string, unknown>;
+    const cleanName = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 100) : "");
+    const firstName = cleanName(meta.first_name);
+    const lastName = cleanName(meta.last_name);
+
+    const escapeHtml = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    const safeFirst = escapeHtml(firstName || "there");
 
     const { data: existing } = await supabase
       .from("newsletter_subscribers")
       .select("id, unsubscribed_at")
       .eq("email", normalizedEmail)
       .maybeSingle();
-
-    const genericOk = () => new Response(
-      JSON.stringify({ success: true, message: "If eligible, a confirmation email has been sent" }),
-      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } },
-    );
-
-    if (existing && !existing.unsubscribed_at) return genericOk();
-
-    // Invites are only for people who just created a DLinRT account with this
-    // address; arbitrary addresses are silently ignored. No subscriber row is
-    // written here — confirm-newsletter-resubscribe creates it after the click.
-    const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();
-    const { data: account } = await supabase
-      .from("profiles")
-      .select("id, email")
-      .eq("id", userId as string)
-      .gte("created_at", since)
-      .maybeSingle();
-    // The new account's id (returned only to the browser that created it) must
-    // match the submitted address, so arbitrary addresses cannot be targeted.
-    if (!account || String(account.email ?? "").toLowerCase() !== normalizedEmail) return genericOk();
+    if (existing) return genericOk();
 
     const { count: alreadyInvited } = await supabase
       .from("email_send_log")
@@ -178,8 +158,8 @@ const innerHandler = async (req: Request): Promise<Response> => {
 
     const token = await createResubscribeToken({
       email: normalizedEmail,
-      firstName: firstName as string,
-      lastName: lastName as string,
+      firstName,
+      lastName,
       expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
     });
     const confirmUrl = `${Deno.env.get("SUPABASE_URL")}/functions/v1/confirm-newsletter-resubscribe?token=${token}`;

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { sendPendingNewsletterInvite } from '@/utils/newsletterInvite';
 import { User, Session } from '@supabase/supabase-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -76,7 +77,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         // Add small delay to ensure session context is fully established
         if (currentSession?.user) {
+          const signedInUser = currentSession.user;
           setTimeout(() => {
+            void sendPendingNewsletterInvite(signedInUser);
             console.log('[Auth] Session context ready after state change');
           }, 100);
         }
