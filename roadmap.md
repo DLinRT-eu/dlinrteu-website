@@ -1,5 +1,11 @@
 # Roadmap
 
+## SEO fixes — 2026-12-21
+- [x] Clarify catalogue heading and verify product-name headings on desktop and phone.
+- [x] Remove homepage-only static shared-link URL; preserve and verify per-page metadata.
+- [x] Correct robots and all 182 generated sitemap hosts, preserving modification dates.
+- [x] Verify preview and build; record all four findings as fixed awaiting rescan.
+
 ## Catalogue consistency and updates — 2026-12-20
 - [x] Apply approved Mirada historical paper (E1/L2) and Precise Image correction (L2); keep uncertain scores unchanged.
 - [x] Refresh all-product audit and verify site-wide counts, mappings and links.

@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ORIGIN = "https://dlinrt.eu";
+const ORIGIN = "https://dlinrteu-website.lovable.app";
 
 /** Static public pages. `lastmod` values are carried over from the previous
  *  hand-maintained sitemap; they are not derived from the build date. */

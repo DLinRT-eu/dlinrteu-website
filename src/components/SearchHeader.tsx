@@ -33,7 +33,7 @@ const SearchHeader = ({ onSearch, onAdvancedSearchToggle, products = [] }: Searc
     <section className="w-full bg-white py-6 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          DL in Radiotherapy products
+          AI and Deep Learning Products for Radiotherapy
         </h1>
         <div className="flex flex-col gap-4">
           <div className="max-w-2xl">
