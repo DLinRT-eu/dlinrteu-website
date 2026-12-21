@@ -4,6 +4,15 @@ import { CompanyDetails } from "@/types/company";
 export const MEDICAL_IMAGING_COMPANIES: CompanyDetails[] = [
   {
     "id": "ge-healthcare",
+    "eudamed": {
+      "srn": "US-MF-000018315",
+      "registeredName": "GE Medical Systems, LLC",
+      "role": "Manufacturer",
+      "country": "US",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?ACTOR_ID=US-MF-000018315&format=json&api-version=v1.0",
+      "lastVerified": "2026-12-21"
+    },
     "name": "GE Healthcare",
     "description": "Leading provider of medical imaging and information technologies.",
     "website": "https://www.gehealthcare.com",

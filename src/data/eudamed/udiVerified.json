@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-11-09",
+  "generatedOn": "2026-12-21",
   "products": {
     "accuray-synchrony": [
       {
@@ -10,8 +10,8 @@
         "manufacturerSrn": "US-MF-000010238",
         "manufacturerName": "Accuray Incorporated",
         "registrationNote": "CyberKnife platform registration; not a separate Synchrony registration and does not establish coverage of Radixact.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=081137603CyberKnifeTDS7J&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "ai-medical-jazz": [
@@ -22,8 +22,8 @@
         "registeredTradeName": "JAZZ",
         "manufacturerSrn": "CH-MF-000026860",
         "manufacturerName": "AI Medical AG",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=7649990295JAZZNJ&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "airs-swiftmr": [
@@ -34,8 +34,8 @@
         "registeredTradeName": "SwiftMR",
         "manufacturerSrn": "KR-MF-000009149",
         "manufacturerName": "AIRS Medical Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=88001247SWIFTMRYN&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "brainlab-elements-rt-seg": [
@@ -47,8 +47,8 @@
         "manufacturerSrn": "DE-MF-000006183",
         "manufacturerName": "Brainlab SE",
         "registrationNote": "Registered as Brainlab Elements Contouring, 5.0.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=4056481ContouringZQ&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "claripi-clarict-ai": [
@@ -59,8 +59,8 @@
         "registeredTradeName": "ClariCT.AI",
         "manufacturerSrn": "KR-MF-000031518",
         "manufacturerName": "ClariPi Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=B-88000468CAI-066B3Z&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "elekta-monaco-segmentation-unity": [
@@ -74,6 +74,18 @@
         "registrationNote": "Monaco RTP System platform registration (treatment planning system); the segmentation component is not separately named in this record.",
         "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=00858164002BUDI0000002H9&format=json&api-version=v1.0",
         "lastVerified": "2026-11-09"
+      }
+    ],
+    "ge-auto-segmentation": [
+      {
+        "basicUdi": "8406821BUG00320GZ",
+        "primaryDi": "00195278560384",
+        "emdnCode": "Z11030692",
+        "registeredTradeName": "Auto Segmentation",
+        "manufacturerSrn": "US-MF-000018315",
+        "manufacturerName": "GE Medical Systems, LLC",
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "ge-mr-contour-dl": [
@@ -90,37 +102,27 @@
     ],
     "limbus-contour": [
       {
-        "basicUdi": "6280113821608Q",
-        "primaryDi": "00628011382184",
-        "emdnCode": "Z11010282",
-        "registeredTradeName": "Limbus Contour",
-        "manufacturerSrn": "CA-MF-000025514",
-        "manufacturerName": "Limbus AI Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=6280113821608Q&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
-      },
-      {
         "basicUdi": "B-00628011382177",
         "primaryDi": "00628011382177",
         "emdnCode": "Z11010282",
         "registeredTradeName": "Limbus Contour",
         "manufacturerSrn": "CA-MF-000025514",
         "manufacturerName": "Limbus AI Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=B-00628011382177&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
+      },
+      {
+        "basicUdi": "6280113821608Q",
+        "primaryDi": "00628011382184",
+        "emdnCode": "Z11010282",
+        "registeredTradeName": "Limbus Contour",
+        "manufacturerSrn": "CA-MF-000025514",
+        "manufacturerName": "Limbus AI Inc.",
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "manteia-accucontour": [
-      {
-        "basicUdi": "697312740AccuContourLTQ3",
-        "primaryDi": "06973127400050",
-        "emdnCode": "Z11010492",
-        "registeredTradeName": "AccuContour-Lite",
-        "manufacturerSrn": "CN-MF-000023911",
-        "manufacturerName": "Manteia Technologies Co., Ltd.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=697312740AccuContourLTQ3&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
-      },
       {
         "basicUdi": "697312740AccuContourXE",
         "primaryDi": "06973127400029",
@@ -128,8 +130,18 @@
         "registeredTradeName": "AccuContour",
         "manufacturerSrn": "CN-MF-000023911",
         "manufacturerName": "Manteia Technologies Co., Ltd.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=697312740AccuContourXE&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
+      },
+      {
+        "basicUdi": "697312740AccuContourLTQ3",
+        "primaryDi": "06973127400050",
+        "emdnCode": "Z11010492",
+        "registeredTradeName": "AccuContour-Lite",
+        "manufacturerSrn": "CN-MF-000023911",
+        "manufacturerName": "Manteia Technologies Co., Ltd.",
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "manteia-mozi": [
@@ -140,8 +152,8 @@
         "registeredTradeName": "MOZI TPS",
         "manufacturerSrn": "CN-MF-000023911",
         "manufacturerName": "Manteia Technologies Co., Ltd.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=697312740MOZITPS77&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "mim-contour-protegeai": [
@@ -152,8 +164,8 @@
         "registeredTradeName": "Contour ProtégéAI+",
         "manufacturerSrn": "US-MF-000007063",
         "manufacturerName": "MIM Software Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=B-00850009343307&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "mirada-dlc": [
@@ -165,8 +177,8 @@
         "manufacturerSrn": "GB-MF-000008724",
         "manufacturerName": "Mirada Medical Limited",
         "registrationNote": "Editor-confirmed association with the RTx platform registration; DLC Expert is not separately named in this record.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=%2B%2BB334RTxUW&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "mvision-ai-contouring": [
@@ -177,8 +189,8 @@
         "registeredTradeName": "Contour+ (MVision AI Segmentation)",
         "manufacturerSrn": "FI-MF-000013082",
         "manufacturerName": "MVision AI Oy",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=64298300642AISEG1.2SZ&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "mvision-ai-workspace-plus": [
@@ -189,8 +201,8 @@
         "registeredTradeName": "Workspace+",
         "manufacturerSrn": "FI-MF-000013082",
         "manufacturerName": "MVision AI Oy",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=642983006424WS1.0ZQ&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "mvision-dose-plus": [
@@ -201,8 +213,8 @@
         "registeredTradeName": "Dose+ ",
         "manufacturerSrn": "FI-MF-000013082",
         "manufacturerName": "MVision AI Oy",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=642983006423Dose1.0DH&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "plan-ai": [
@@ -213,8 +225,8 @@
         "registeredTradeName": "Plan AI",
         "manufacturerSrn": "US-MF-000020245",
         "manufacturerName": "Sun Nuclear Corporation",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=506060888PlanAIXR&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "radformation-autocontour": [
@@ -225,8 +237,8 @@
         "registeredTradeName": "AutoContour",
         "manufacturerSrn": "US-MF-000009824",
         "manufacturerName": "Radformation, Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=08600016727AutoContourEC&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "siemens-ai-rad-companion": [
@@ -237,8 +249,8 @@
         "registeredTradeName": "AI-Rad Companion Organs RT",
         "manufacturerSrn": "DE-MF-000006122",
         "manufacturerName": "Siemens Healthcare GmbH",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=0405686902011UN&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "siemens-syngo-ct": [
@@ -249,8 +261,8 @@
         "registeredTradeName": "syngo.via RT Image Suite",
         "manufacturerSrn": "DE-MF-000006122",
         "manufacturerName": "Siemens Healthcare GmbH",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=0405686901998X2&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "spectronic-mriplanner": [
@@ -261,8 +273,8 @@
         "registeredTradeName": "MRI Planner",
         "manufacturerSrn": "SE-MF-000024476",
         "manufacturerName": "Spectronic Medical AB",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=B-07350097430017&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "subtle-aimify": [
@@ -273,8 +285,8 @@
         "registeredTradeName": "AiMIFY",
         "manufacturerSrn": "US-MF-000032747",
         "manufacturerName": "Subtle Medical, Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=08600001712AiMIFY13H&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "subtle-hd": [
@@ -285,8 +297,20 @@
         "registeredTradeName": "SubtleHD",
         "manufacturerSrn": "US-MF-000032747",
         "manufacturerName": "Subtle Medical, Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=08600001712SubtleHD1XV&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
+      }
+    ],
+    "subtle-hd-pet": [
+      {
+        "basicUdi": "08600001712SubtleHD-PET2A",
+        "primaryDi": "00860000171267",
+        "emdnCode": "Z11030582",
+        "registeredTradeName": "SubtleHD(PET)",
+        "manufacturerSrn": "US-MF-000032747",
+        "manufacturerName": "Subtle Medical, Inc.",
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "subtle-mr": [
@@ -297,8 +321,8 @@
         "registeredTradeName": "SubtleMR (Software as a Service for post-processing of Magnetic Resonance data)",
         "manufacturerSrn": "US-MF-000032747",
         "manufacturerName": "Subtle Medical, Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=08600001712SubtleMR225&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "subtle-pet": [
@@ -309,8 +333,8 @@
         "registeredTradeName": "SubtlePET (Software as a Service for post-processing of Positron Emission Tomography data)",
         "manufacturerSrn": "US-MF-000032747",
         "manufacturerName": "Subtle Medical, Inc.",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=08600001712SubtlePET2B3&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "synaptiq-mediq-rt": [
@@ -321,8 +345,8 @@
         "registeredTradeName": "Mediq ",
         "manufacturerSrn": "RO-MF-000038617",
         "manufacturerName": "SYNAPTIQ TECHNOLOGIES SRL",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=42700043558MediqOS4W&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "42700043558MediqRT59",
@@ -331,8 +355,8 @@
         "registeredTradeName": "Mediq RT",
         "manufacturerSrn": "RO-MF-000038617",
         "manufacturerName": "SYNAPTIQ TECHNOLOGIES SRL",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=42700043558MediqRT59&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "therapanacea-art-plan-adaptive": [
@@ -343,8 +367,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940020YB&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "3770019940ARTPLANN4",
@@ -353,8 +377,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940ARTPLANN4&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "3770019940ARTPLANV2QP",
@@ -363,8 +387,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940ARTPLANV2QP&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "therapanacea-art-plan-planning": [
@@ -375,8 +399,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940020YB&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "3770019940ARTPLANN4",
@@ -385,8 +409,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940ARTPLANN4&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "3770019940ARTPLANV2QP",
@@ -395,8 +419,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940ARTPLANV2QP&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "therapanacea-art-plan-segmentation": [
@@ -407,8 +431,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940020YB&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "3770019940ARTPLANN4",
@@ -417,8 +441,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940ARTPLANN4&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       },
       {
         "basicUdi": "3770019940ARTPLANV2QP",
@@ -427,8 +451,8 @@
         "registeredTradeName": "ART-Plan",
         "manufacturerSrn": "FR-MF-000007672",
         "manufacturerName": " THERAPANACEA",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=3770019940ARTPLANV2QP&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ],
     "varian-eclipse-ai-contouring": [
@@ -440,8 +464,8 @@
         "manufacturerSrn": "DE-MF-000006122",
         "manufacturerName": "Siemens Healthcare GmbH",
         "registrationNote": "Editor-confirmed association with AI Contouring registered by Siemens Healthcare GmbH; catalogue vendor: Varian (Siemens Healthineers).",
-        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/udi?BASIC_UDI=0405686902368W2&format=json&api-version=v1.0",
-        "lastVerified": "2026-11-09"
+        "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed-udi-full/?api-version=v1.0&format=json",
+        "lastVerified": "2026-12-21"
       }
     ]
   }

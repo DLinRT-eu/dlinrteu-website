@@ -77,7 +77,9 @@ const report: string[] = [
   `- Findings: ${counts.error} errors, ${counts.warn} warnings, ${counts.info} information rows; one CSV row per Markdown finding.`,
   `- Source retrieval: ${publications.filter(p => p.title).length}/${publications.length} distinct DOI/PMID records; ${publications.filter(p => p.abstract).length} abstracts. Vendor URLs: ${websites.filter(p => p.status && p.status < 400).length}/${websites.length} accessible on this run. Failures may reflect blocking, not retirement.`,
   `- Durable product-specific fresh-search logs: ${logIds.size}/${ALL_PRODUCTS.length}. Targeted, timeboxed public searches only; not an exhaustive systematic review.`,
-  "- Product records have NOT been edited. Proposals are a worklist for a separate correction pass, following Product Audit Swarm / Minimal Intervention. No new product is automatically admitted from discovery leads.",
+  process.argv.includes("--after-corrections")
+    ? "- This is a post-correction audit snapshot. Verified corrections were applied in the separately approved pass; this compiler is read-only. Remaining proposals and search hits have not been applied or admitted."
+    : "- Product records have NOT been edited by this read-only audit. Proposals are a worklist for a separately approved correction pass. No new product is automatically admitted from discovery leads.",
   "- Current authoritative axes: Evidence Rigor E0–E3; Levels of Efficacy L1t/L1c/L2–L6; Adoption Readiness R0–R5 unchanged. The bundled skill's legacy I0–I5 and R0–R4 cheat sheet is superseded by the project definitions. CSV headers retain current_I/proposed_I for interoperability; their values are L-codes, not legacy I-codes.",
   "- Each axis uses attributable paper maxima and documented overrides, not the majority of papers. Vendor affiliation limits independence/rigor; it does not invalidate a measured economic endpoint or require downgrading L6. Scores describe evidence and are educational: they do not imply clinical validation or replace local commissioning.",
   "",

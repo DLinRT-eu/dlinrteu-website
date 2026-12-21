@@ -60,6 +60,8 @@ export const MediqRT: ProductDetails = {
   website: "https://synaptiq.io/product/",
   category: "Auto-Contouring",
   evidence: [
+    { type: "Vendor Announcement", description: "Official Synaptiq announcement dated 4 December 2026 reports Class IIa MDR tumour-contouring scope. Updated GTV/MRI intended-use labeling and certificate annex remain unverified; vendor efficiency figures are not scored peer-reviewed evidence. Checked 20 December 2026.", link: "https://synaptiq.io/ce_mark_gtv_contouring/" },
+    { type: "Vendor Labeling", description: "Public intended purpose v1.6 dated 1 May 2026: adult CT OAR/CTV segmentation with mandatory professional review, correction and acceptance. This document does not establish the announced updated GTV/MRI scope. Checked 20 December 2026.", link: "https://mediq.synaptiq.io/help/intended-purpose/" },
       {"type": "Peer-reviewed Publication", "description": "Costin IC et al. AI-Based Dose Compliance of Secondary Organs at Risk in Head and Neck Cancer Radiotherapy. Diagnostics (Basel) 2026. Single-centre H&N study of Mediq RT secondary-OAR dose compliance. (Added 2026-09-23 from HAIR cross-check.)", "link": "https://doi.org/10.3390/diagnostics16111748"},
     {
       link: "https://doi.org/10.1016/j.phro.2026.100935",
@@ -105,7 +107,7 @@ export const MediqRT: ProductDetails = {
     ce: {
       type: "Medical Device",
       class: "IIa",
-      notes: "CE marked since 2025-06-01 under MDR as a Class IIa medical device software. Scope includes AI-based auto-segmentation of OARs and CTVs on CT and the Active Contouring GTV delineation feature. On 2026-11-18 Synaptiq announced a Class IIa MDR CE mark for tumour contouring, assessed by TÜV Rheinland (ISO 13485 QMS), combined with OAR contouring on CT and MRI (sources: Synaptiq announcement 2026-11-18; JustAINews, 2026-11-26, https://justainews.com/industries/healthcare-and-medical/romanian-startup-synaptiq-achieves-european-first-with-ce-marked-ai-radiotherapy-platform/, retrieved 2026-12-05). Device-specific scope is vendor-reported until visible in EUDAMED.",
+      notes: "Class IIa under MDR. Existing CE status is retained. Synaptiq’s official tumour-contouring announcement is dated 2026-12-04 (https://synaptiq.io/ce_mark_gtv_contouring/, checked 2026-12-20), following November third-party reporting. The vendor reports a TÜV Rheinland conformity assessment for interactive tumour contouring. Public intended-purpose labeling v1.6 dated 2026-05-01 describes adult OAR/CTV segmentation on 3D CT (https://mediq.synaptiq.io/help/intended-purpose/, checked 2026-12-20). Updated labeling/certificate annex supporting GTV and MRI scope has not been verified; announcement wording is not a substitute for the regulatory intended-use statement.",
       status: "cleared"
     },
     fda: {
@@ -114,7 +116,7 @@ export const MediqRT: ProductDetails = {
     },
     intendedUseStatement: `Mediq RT is a software as a medical device intended to assist radiation oncologists and medical physicists during contouring of 3D CT images of patients with an indication for radiotherapy. The software offers AI-based auto-segmentation of organs-at-risk (OARs) and clinical target volumes (CTVs), designed to streamline the contouring workflow by enabling interactive review, editing, and approval by qualified users prior to export to treatment planning systems. Mediq RT is capable of delineating regions of interest for all important anatomical sites, including head and neck, thorax, abdomen, and pelvis, and can support other target volumes as defined in clinical practice.
 
-Intended Medical Indication: Mediq RT automatically segments organs-at-risk (OARs) and clinical target volumes (CTVs) using CT scans for radiotherapy treatment planning. It assists radiation oncologists and medical physicists in contouring, reviewing, and editing these regions of interest. The software is designed for a broad spectrum of malignancies, where precise radiation delivery is essential to maximize tumor control and minimize damage to surrounding healthy tissues. (Source: vendor-provided intended purpose statement, 2026-06-10.) Note: the tumour contouring indication was added to the CE certification in November 2026; the updated intended purpose statement is to be requested from the vendor.`
+Intended Medical Indication: Mediq RT automatically segments organs-at-risk (OARs) and clinical target volumes (CTVs) using CT scans for radiotherapy treatment planning. It assists radiation oncologists and medical physicists in contouring, reviewing, and editing these regions of interest. The software is designed for a broad spectrum of malignancies, where precise radiation delivery is essential to maximize tumor control and minimize damage to surrounding healthy tissues. (Source: vendor-provided intended purpose statement, 2026-06-10.) Note: the official tumour-contouring CE announcement is dated 2026-12-04, following November third-party reporting. Public labeling v1.6 dated 2026-05-01 still describes adult CT OAR/CTV segmentation. Request the updated intended-purpose statement and certificate annex before expanding the regulatory indication to GTV or MRI. Source: https://mediq.synaptiq.io/help/intended-purpose/, checked 2026-12-20.`
   },
   technology: {
     deployment: ["cloud", "on_prem"],
@@ -122,12 +124,12 @@ Intended Medical Indication: Mediq RT automatically segments organs-at-risk (OAR
     processingTime: "Seconds to minutes per case",
     triggerForAnalysis: "Manual or automated"
   },
-  description: "AI-powered solution for radiation therapy planning with advanced auto-contouring capabilities. Supports auto-segmentation on CT and MRI, and multi-modality image registration for CT, MRI, and PET/CT. CE marked (Class IIa, EU MDR) for organ-at-risk contouring and, since the November 2026 certification announced by the vendor, tumour contouring on CT and MRI; device-specific scope pending verification against the EUDAMED listing. Features unique Active Contouring technology and adaptive learning for personalized contouring.",
+  description: "AI-powered solution for radiation therapy planning with advanced auto-contouring capabilities. Supports auto-segmentation on CT and MRI, and multi-modality image registration for CT, MRI, and PET/CT. CE marked (Class IIa, EU MDR) for organ-at-risk contouring; the vendor announced tumour-contouring CE scope on 4 December 2026. Updated GTV/MRI intended-use labeling and certificate scope remain to be verified. Features unique Active Contouring technology and adaptive learning for personalized contouring.",
   keyFeatures: [
     "92.5% average time saving in contouring workflow",
     "Adaptive learning according to user's individual technique",
     "Active Contouring - GTV delineation from single slice input",
-    "Tumour contouring on CT and MRI (CE Class IIa scope announced 2026-11-18)",
+    "Interactive tumour contouring (vendor CE announcement 2026-12-04; updated GTV/MRI labeling not verified)",
     "AI-based interactive contour revisions",
     "Auto-segmentation on CT and MRI modalities",
     "Image registration for MRI, PET/CT, and CT modalities",
@@ -139,11 +141,11 @@ Intended Medical Indication: Mediq RT automatically segments organs-at-risk (OAR
     {"doi":"10.1016/j.phro.2026.100935","title":"Comparative analysis of artificial intelligence-based contouring of cardiac substructures on computed tomography scans for radiation therapy","authors":"Moignier A et al.","journal":"Physics and Imaging in Radiation Oncology","year":"2026","evidenceRigor":"E1","clinicalImpact":"L1t", "legacyClinicalImpact": "I1","rationale":"Single-centre clinical evaluation with geometric endpoints.","vendorIndependent":true},
     {"doi":"10.1016/j.ejmp.2026.105901","pmid":"42480395","title":"Qualitative and dosimetric evaluation of AI-generated contours for conventional and under-reported organs at risk in prostate cancer radiotherapy","journal":"Physica Medica","year":"2026","link":"https://doi.org/10.1016/j.ejmp.2026.105901","evidenceRigor":"E1","clinicalImpact":"L3", "legacyClinicalImpact": "I1","rationale":"Names MediQ RT explicitly; qualitative plus dosimetric-impact endpoints.","vendorIndependent":true,"multiCenter":false,"prospective":false,"externalValidation":false}
   ],
-  lastRevised: "2026-12-05",
+  lastRevised: "2026-12-21",
   lastUpdated: "2026-08-25",
   limitations: [
-    "Vendor-reported figures (92.6% CT contouring time reduction including review; 63,000+ patients in 11 countries, Nov 2026) are not peer-reviewed",
-    "No published evaluation yet of the tumour contouring scope certified in November 2026",
+    "Vendor-reported figures (92.6% CT contouring time reduction including review; 63,000+ patients in 11 countries, official announcement 4 Dec 2026) are not peer-reviewed",
+    "No published evaluation of the announced tumour-contouring scope was verified in this update; recent literature discovery was unavailable",
     "Exclusion: patients with large metal implants (e.g. hip prosthesis) or motion artefacts in the imaging area — metal can significantly distort the images, potentially leading to inaccurate contouring",
     "Exclusion: paediatric patients — the software is primarily designed for adult anatomy and accuracy has not been validated for paediatric use",
     "Exclusion: patients with poor-quality imaging (motion artefacts, insufficient contrast, etc.) may not be suitable for automated contouring",

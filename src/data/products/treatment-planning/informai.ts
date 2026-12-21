@@ -101,6 +101,7 @@ export const INFORMAI_PRODUCTS: ProductDetails[] = [
       sourceUrl: "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253050.pdf"
     },
     evidence: [
+      { type: "Vendor Announcement", description: "RadOncAI commercial launch at RSNA is dated 2 December 2026 in the release body; the webpage header displays Nov 23. Checked 20 December 2026. This is a launch announcement, not a new FDA clearance or scored peer-reviewed evidence.", link: "https://www.informai.com/post/informai-announces-commercial-launch-of-radoncai-at-rsna-2026" },
       {
         type: "Regulatory Submission",
         description: "FDA 510(k) summary K253050: 500-patient six-location retrospective validation with PTV equivalence and OAR non-inferiority endpoints.",
@@ -126,6 +127,7 @@ export const INFORMAI_PRODUCTS: ProductDetails[] = [
     keyPapers: [],
     releaseDate: "2026-06-18",
     lastUpdated: "2026-11-08",
+    lastRevised: "2026-12-21",
     limitations: ["Predicted dose is guidance, not a deliverable treatment plan or replacement for the primary TPS. Qualified professional review is required.", "FDA indication is adult head-and-neck radiotherapy; validation should not be generalized to other sites."],
     source: "FDA 510(k) K253050; vendor website"
   }

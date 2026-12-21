@@ -344,6 +344,15 @@ export const AUTO_CONTOURING_COMPANIES: CompanyDetails[] = [
   },
   {
     "id": "pvmed",
+    "eudamed": {
+      "srn": "CN-MF-000045620",
+      "registeredName": "Perception Vision Medical Technology Co., Ltd.",
+      "role": "Manufacturer",
+      "country": "CN",
+      "status": "Active",
+      "sourceUrl": "https://api.datalake.sante.service.ec.europa.eu/eudamed/actors?ACTOR_ID=CN-MF-000045620&format=json&api-version=v1.0",
+      "lastVerified": "2026-12-21"
+    },
     "name": "PVmed",
     "description": "Perception Vision Medical Technology (Guangzhou, China), developer of radiotherapy contouring, image fusion and adaptive assessment software.",
     "website": "https://pvmedtech.net/",

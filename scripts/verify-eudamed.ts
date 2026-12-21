@@ -76,6 +76,8 @@ const KNOWN_SRNS: Record<string, Array<{ srn: string; name: string }>> = {
     { srn: "US-MF-000033010", name: "Philips North America LLC" },
   ],
   "GE Healthcare": [
+    // Exact Auto Segmentation manufacturer; actor checked 2026-12-21.
+    { srn: "US-MF-000018315", name: "GE Medical Systems, LLC" },
     { srn: "FR-MF-000035870", name: "GE Medical Systems SCS" },
     { srn: "FR-MF-000000687", name: "GE Medical Systems SCS" },
     { srn: "JP-MF-000009291", name: "GE Healthcare Japan Corporation" },

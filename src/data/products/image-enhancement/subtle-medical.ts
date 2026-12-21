@@ -462,7 +462,7 @@ export const SUBTLE_MEDICAL_PRODUCTS: ProductDetails[] = [
     name: "SubtleHD(PET)",
     company: "Subtle Medical",
     companyUrl: "https://subtlemedical.com/",
-    productUrl: "https://subtlemedical.com/subtlepet/",
+    productUrl: "https://subtlemedical.com/subtlehdpet",
     githubUrl:
       "https://github.com/DLinRT-eu/dlinrteu-website/tree/main/src/data/products/image-enhancement/subtle-medical.ts",
     description:
@@ -556,7 +556,8 @@ export const SUBTLE_MEDICAL_PRODUCTS: ProductDetails[] = [
       onMarketSince: "2026",
       distributionChannels: [
         "AMG Medtech (UK; distribution agreement announced by Subtle Medical)",
-        "Medical Horizons (Italy; distribution agreement announced by Subtle Medical)"
+        "Medical Horizons (Italy; distribution agreement announced by Subtle Medical)",
+        "Brazil availability and ANVISA approval reported by the manufacturer on 2026-12-17; regulator entry and registration number not independently verified"
       ],
       availability:
         "The manufacturer announced both distribution agreements on 2026-10-20. The announcement does not establish product-specific installed sites or commissioning outcomes."
@@ -579,6 +580,7 @@ export const SUBTLE_MEDICAL_PRODUCTS: ProductDetails[] = [
       }
     ],
     evidence: [
+      { type: "Manufacturer Announcement", description: "Subtle Medical reported ANVISA approval and commercial availability in Brazil on 17 December 2026. Registration number and regulator entry were not independently verified. This is a regional market announcement, not an RT-specific clearance or scored peer-reviewed study. Checked 21 December 2026.", link: "https://subtlemedical.com/news/subtle-medical-expands-ai-imaging-portfolio-in-brazil-with-anvisa-approval-of-subtlehd-tm-pet-and-subtlesynth-tm" },
       {
         type: "FDA 510(k) Summary",
         description:
@@ -589,7 +591,7 @@ export const SUBTLE_MEDICAL_PRODUCTS: ProductDetails[] = [
         type: "Manufacturer Product Page",
         description:
           "Subtle Medical describes its marketed acquisition-time examples, deployment options, and DICOM workflow.",
-        link: "https://subtlemedical.com/subtlepet/"
+        link: "https://subtlemedical.com/subtlehdpet"
       },
       {
         type: "Manufacturer Announcement",
@@ -614,7 +616,7 @@ export const SUBTLE_MEDICAL_PRODUCTS: ProductDetails[] = [
       "FDA validation-set ages and radiotracers should not be interpreted as training-data characteristics or proof of equal performance across all populations and tracers."
     ],
     lastUpdated: "2026-11-10",
-    lastRevised: "2026-11-10",
+    lastRevised: "2026-12-21",
     source:
       "FDA 510(k) K254013; Subtle Medical product page and announcements"
   },

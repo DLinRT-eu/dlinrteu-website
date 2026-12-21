@@ -1,11 +1,12 @@
 # Roadmap
 
 ## Catalogue consistency and updates — 2026-12-20
-- [ ] Refresh all-product audit and verify site-wide counts, mappings and links.
-- [ ] Investigate EUDAMED access; preserve previous registry on failure; report vendor coverage.
-- [ ] Research vendor updates and open leads, separating verified changes from decisions.
-- [ ] Check new literature, legacy scores and aggregate mismatches; preserve reviewer decisions.
-- [ ] Apply supported corrections, run focused checks and deliver reports.
+- [x] Apply approved Mirada historical paper (E1/L2) and Precise Image correction (L2); keep uncertain scores unchanged.
+- [x] Refresh all-product audit and verify site-wide counts, mappings and links.
+- [x] Investigate EUDAMED access; preserve previous registry on failure; report vendor coverage.
+- [x] Research vendor updates and open leads, separating verified changes from decisions.
+- [x] Check new literature, legacy scores and aggregate mismatches; preserve reviewer decisions.
+- [x] Apply supported corrections, run focused checks and deliver reports.
 
 ## Selected security findings — 2026-12-13
 - [x] Restrict active review-round listing to assigned reviewers, retaining admin access.
@@ -22,7 +23,7 @@
 - [x] Verify task attribution, provisional markers, per-product scores and product-page visibility; five conditional conventional MRCAT scores retained as unscored context.
 - [x] Repair transactional email and newsletter audience/broadcast transport; 24 functions deployed, admin-only test delivered, audiences/broadcasts readable; company reminders not resent.
 - [x] Add regression tests and a reconciliation report; public product/task flows browser-verified on desktop and phone; preview build OK.
-- [ ] Mirada DOI 10.1016/j.radonc.2021.08.014 — awaiting readable full text to confirm Methods product name; Erasmus PDF located but retrieval returned 403/timed out.
+- [x] Mirada DOI 10.1016/j.radonc.2021.08.014 — full text verified; approved prototype DLCExpert E1/L2 paper added on 2026-12-21.
 - [ ] Tracking-domain DNS — Resend reports failed tracking CNAME for info.dlinrt.eu; DNS owner action required. Sending DKIM/SPF are verified.
 - [ ] Resend failed certification reminders — awaits explicit user go-ahead; 48 failed events concern 45 distinct recipients, so avoid duplicate resends and retain suppression.
 

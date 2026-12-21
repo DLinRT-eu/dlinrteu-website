@@ -52,7 +52,7 @@ describe("November reviewer evidence reconciliation", () => {
     });
   }
 
-  for (const doi of ["10.1186/s12885-026-15768-y", "10.1016/j.radonc.2021.08.014"]) {
+  for (const doi of ["10.1186/s12885-026-15768-y"]) {
     test(`${doi}: excluded or unconfirmed attribution is not scored`, () => {
       expect(ALL_PRODUCTS.flatMap(p => p.keyPapers ?? []).filter(p => p.doi === doi)).toHaveLength(0);
     });
