@@ -1,5 +1,4 @@
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '@/integrations/supabase/client';
 
 const PENDING_KEY = 'dlinrt_newsletter_invite_pending';
 
@@ -30,6 +29,7 @@ export async function sendPendingNewsletterInvite(user: User): Promise<void> {
   if (!shouldSendNewsletterInvite(pendingEmail, user)) return;
   try {
     localStorage.removeItem(PENDING_KEY);
+    const { supabase } = await import('@/integrations/supabase/client');
     await supabase.functions.invoke('send-newsletter-consent-invite', { body: {} });
   } catch (inviteErr) {
     console.warn('Newsletter consent invite failed (non-blocking):', inviteErr);

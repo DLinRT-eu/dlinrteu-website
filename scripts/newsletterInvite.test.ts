@@ -1,7 +1,5 @@
-import { describe, expect, test, mock } from "bun:test";
-
-mock.module("@/integrations/supabase/client", () => ({ supabase: {} }));
-const { shouldSendNewsletterInvite } = await import("../src/utils/newsletterInvite");
+import { describe, expect, test } from "bun:test";
+import { shouldSendNewsletterInvite } from "../src/utils/newsletterInvite";
 
 describe("newsletter consent invite gating", () => {
   const verified = { email: "A@uni.eu", email_confirmed_at: "2026-12-21T00:00:00Z" };
