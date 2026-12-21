@@ -651,10 +651,8 @@ export default function CompanyManagement() {
                   size="sm" 
                   variant="outline" 
                   onClick={() => {
-                    console.log('All representatives:', representatives);
-                    console.log('Pending:', representatives.filter(r => !r.verified));
                     fetchRepresentatives();
-                    toast.success('Data refreshed - check console');
+                    toast.success('Data refreshed');
                   }}
                   className="mt-2"
                 >

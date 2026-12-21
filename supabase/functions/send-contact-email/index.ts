@@ -74,7 +74,7 @@ function checkRateLimit(clientIp: string): boolean {
   const validRequests = requests.filter(timestamp => now - timestamp < RATE_LIMIT_WINDOW);
   
   if (validRequests.length >= RATE_LIMIT_MAX_REQUESTS) {
-    console.warn(`Contact form rate limit exceeded for IP: ${clientIp}`);
+    console.warn("Contact form rate limit exceeded");
     return false;
   }
   
@@ -137,7 +137,6 @@ const handler = async (req: Request): Promise<Response> => {
   // Rate limiting by IP
   const clientIp = req.headers.get("x-forwarded-for") || "unknown";
   if (!checkRateLimit(clientIp)) {
-    console.warn(`Contact form blocked due to rate limiting: ${clientIp}`);
     return new Response(
       JSON.stringify({ error: "Too many requests. Please try again later." }),
       { 

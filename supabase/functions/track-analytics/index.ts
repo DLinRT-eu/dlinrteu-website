@@ -49,7 +49,7 @@ function checkRateLimit(clientIp: string): boolean {
   const validRequests = requests.filter(timestamp => now - timestamp < RATE_LIMIT_WINDOW);
   
   if (validRequests.length >= RATE_LIMIT_MAX_REQUESTS) {
-    console.warn(`Rate limit exceeded for IP: ${clientIp}`);
+    console.warn("Rate limit exceeded");
     return false;
   }
   
