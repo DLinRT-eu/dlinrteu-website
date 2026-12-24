@@ -38,7 +38,7 @@ const CookieSettings: React.FC<CookieSettingsProps> = ({ onClose }) => {
             <div className="border-b pb-4">
               <h3 className="font-semibold text-gray-900 mb-2">Essential Cookies</h3>
               <p className="text-sm text-gray-600 mb-2">
-                These cookies are necessary for the website to function and cannot be disabled.
+                Necessary cookies remember your consent choice and support site hosting. They cannot be disabled.
               </p>
               <div className="flex items-center justify-between">
                 <Label htmlFor="essential" className="text-sm">Website functionality</Label>
@@ -47,18 +47,20 @@ const CookieSettings: React.FC<CookieSettingsProps> = ({ onClose }) => {
             </div>
             
             <div className="border-b pb-4">
-              <h3 className="font-semibold text-gray-900 mb-2">Analytics Cookies</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">Visit statistics</h3>
               <p className="text-sm text-gray-600 mb-2">
-                These cookies help us understand how visitors interact with our website by collecting 
-                and reporting information anonymously. We use this data to improve the user experience.
+                DLinRT's own visit counter has been removed. Lovable counts visits for us without
+                identifying you. We record clicks and other actions for every visitor, unless your
+                browser sends a Global Privacy Control signal.
               </p>
               <div className="bg-gray-50 p-3 rounded text-xs text-gray-600 mb-3">
-                <strong>Data collected:</strong> Page views, visitor counts, session duration, popular pages.<br/>
-                <strong>Retention:</strong> 2 years maximum.<br/>
-                <strong>Third parties:</strong> None - all data stays on your device or our servers.
+                <strong>What Lovable records for us:</strong> Pages visited, referring source, country,
+                browser, operating system, device type, time on page, page speed, errors and clicks.<br/>
+                <strong>Retention:</strong> Detailed data for 90 days; daily summaries for one year.<br/>
+                <strong>Your preference:</strong> The switch below does not change these Lovable statistics.
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="analytics" className="text-sm">Website analytics</Label>
+                <Label htmlFor="analytics" className="text-sm">DLinRT analytics preference</Label>
                 <Switch 
                   id="analytics" 
                   checked={analyticsEnabled}
@@ -70,12 +72,12 @@ const CookieSettings: React.FC<CookieSettingsProps> = ({ onClose }) => {
           
           <div className="text-xs text-gray-500">
             <p className="mb-2">
-              <strong>Your Rights:</strong> You can change these preferences at any time by clicking 
-              "Cookie Settings" in the website footer. You can also request deletion of your data 
-              by contacting us.
+              <strong>Your Rights:</strong> You can change the saved DLinRT preference at any time by
+              clicking "Cookie Settings" in the website footer. For privacy questions or data requests,
+              contact us at info@dlinrt.eu.
             </p>
             <p>
-              This website is GDPR compliant and respects your privacy choices.
+              Read the Privacy Policy for full details about Lovable's visit statistics and your choices.
             </p>
           </div>
           

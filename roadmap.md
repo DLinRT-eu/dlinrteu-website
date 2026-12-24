@@ -22,7 +22,7 @@
 - [x] Review company certification: intentional manufacturer attestation, not independent clinical approval; no workflow changes.
 - [x] Run 13 focused regression tests, confirm live rejection paths and browser-check the newsletter prompt and sanitization helper; no real email sent or authenticated reviewer/inbox session exercised.
 - [x] Legacy visit counter switched off; its public write endpoint is removed and stored records are kept.
-- [ ] Cookie banner and privacy policy still describe the removed visit counter — awaiting the owner's choice on wording.
+- [x] Cookie banner, Cookie Settings, privacy policy and sub-processors wording updated for Lovable analytics and the hosting cookie; no tracking behavior changes.
 - [x] Newsletter consent invitations are sent only to a signed-in, verified account's own address.
 
 ## Reviewer evidence and email readiness — 2026-11-29
@@ -32,7 +32,7 @@
 - [x] Add regression tests and a reconciliation report; public product/task flows browser-verified on desktop and phone; preview build OK.
 - [x] Mirada DOI 10.1016/j.radonc.2021.08.014 — full text verified; approved prototype DLCExpert E1/L2 paper added on 2026-12-21.
 - [x] Tracking-domain DNS — info.dlinrt.eu CNAME to links1.resend-dns.com added at IONOS; Resend now reports the domain verified with all records passing.
-- [ ] Resend failed certification reminders — awaits explicit user go-ahead; 48 failed events concern 45 distinct recipients, so avoid duplicate resends and retain suppression.
+- [x] Resent failed certification reminders — 45 unique recipients, 43 successful sends, 2 suppressed by Resend; no duplicate addresses and no further retries to suppressed recipients.
 
 ## Discontinued products
 - [x] Central lifecycle selectors, sourced market status and GE unconfirmed report; no database edits or ID changes.

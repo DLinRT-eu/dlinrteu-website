@@ -11,7 +11,7 @@ const PrivacyPolicy = () => (
     />
     <main className="max-w-3xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
-      <p className="mb-4"><strong>Last updated: June 22, 2026</strong></p>
+      <p className="mb-4"><strong>Last updated: December 24, 2026</strong></p>
 
       <div className="prose prose-gray max-w-none">
         <h2 className="text-xl font-semibold mt-6 mb-3">1. Controller</h2>
@@ -48,7 +48,7 @@ const PrivacyPolicy = () => (
               <tr><td className="p-2 border">Roles &amp; permissions</td><td className="p-2 border">Role assignment (admin, reviewer, company), approval status, role-change history</td><td className="p-2 border">Authorise reviewer/company/admin workflows; audit trail</td><td className="p-2 border">Legitimate interest &amp; legal obligation (Art. 6(1)(f),(c))</td><td className="p-2 border">Until account deletion; audit log up to 2 years</td></tr>
               <tr><td className="p-2 border">Multi-factor authentication</td><td className="p-2 border">TOTP factor metadata, bcrypt-hashed backup codes, MFA activity log (action, factor type, timestamp, SHA-256-hashed IP, user agent)</td><td className="p-2 border">Protect your account; investigate suspicious activity</td><td className="p-2 border">Legal obligation &amp; legitimate interest (Art. 6(1)(c),(f))</td><td className="p-2 border">Activity log auto-purged after 365 days</td></tr>
               <tr><td className="p-2 border">Security events</td><td className="p-2 border">Event type, SHA-256-hashed IP, user agent, timestamp, user_id where applicable</td><td className="p-2 border">Detect abuse, brute force, anomalous access</td><td className="p-2 border">Legitimate interest (Art. 6(1)(f))</td><td className="p-2 border">Auto-purged after 180 days</td></tr>
-              <tr><td className="p-2 border">Analytics (consented)</td><td className="p-2 border">Page path, session timestamps, anonymous visitor token, basic device/browser; <strong>no third-party trackers</strong></td><td className="p-2 border">Understand which content is useful</td><td className="p-2 border">Consent (Art. 6(1)(a))</td><td className="p-2 border">Auto-purged after 365 days; consent withdrawable anytime</td></tr>
+              <tr><td className="p-2 border">Lovable visitor analytics</td><td className="p-2 border">Pages visited, referring source, country, browser, operating system, device type, time on page, page speed, errors and clicks. Lovable uses no cookies, stores nothing on the visitor's device, does not keep IP addresses and does not identify visitors.</td><td className="p-2 border">Understand content use, site performance and reliability</td><td className="p-2 border">See section 5</td><td className="p-2 border">Detailed data for 90 days; daily summaries for one year</td></tr>
               <tr><td className="p-2 border">Newsletter</td><td className="p-2 border">First name, last name, email, consent record, engagement (opens/clicks via Resend)</td><td className="p-2 border">Send DLinRT updates you asked for</td><td className="p-2 border">Consent (Art. 6(1)(a))</td><td className="p-2 border">Until you unsubscribe; one-click unsubscribe link in every email</td></tr>
               <tr><td className="p-2 border">Contact submissions</td><td className="p-2 border">Name, email, message, timestamp, status</td><td className="p-2 border">Respond to your inquiry</td><td className="p-2 border">Consent / pre-contractual steps (Art. 6(1)(a),(b))</td><td className="p-2 border">Up to 2 years after resolution, then auto-purged</td></tr>
               <tr><td className="p-2 border">Product feedback</td><td className="p-2 border">Optional name, institutional email, product reference, feedback content</td><td className="p-2 border">Improve catalogue accuracy and forward feedback to reviewers</td><td className="p-2 border">Consent (Art. 6(1)(a))</td><td className="p-2 border">Until processed; aggregated for catalogue updates</td></tr>
@@ -73,11 +73,27 @@ const PrivacyPolicy = () => (
 
         <h2 className="text-xl font-semibold mt-6 mb-3">5. Cookies &amp; tracking</h2>
         <p className="mb-4">
-          Essential cookies (session, authentication, consent state) are set on first visit
-          and do not require consent. First-party analytics cookies are set <strong>only after
-          you grant consent</strong> via the cookie banner. We use <strong>no third-party
-          advertising or tracking cookies</strong>. You can change your choice anytime via
-          the "Cookie Settings" link in the footer.
+          We use a necessary cookie to remember your consent choice. Our hosting provider sets one
+          strictly necessary cookie. It makes sure every page you load comes from the same version
+          of the site. It holds no information about you and expires within 7 days.
+        </p>
+        <p className="mb-4">
+          DLinRT no longer uses its own visit counter or first-party analytics cookies. Lovable's
+          analytics uses no cookies, stores nothing on the visitor's device, does not keep IP
+          addresses and does not identify visitors. Lovable collects this data for us.{' '}
+          <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="text-[#5090D0] hover:underline">Lovable's privacy policy</a>{' '}
+          explains how it handles it.
+        </p>
+        <p className="mb-4">
+          We record clicks and other actions for every visitor, unless your browser sends a Global
+          Privacy Control signal. We count basic visit statistics for every visitor: pages visited,
+          time on page, page speed and errors. This uses no cookies and doesn't identify you.
+          Lovable also records where visitors came from, their country, browser, operating system
+          and device type. Detailed data is kept for 90 days and daily summaries for one year.
+        </p>
+        <p className="mb-4">
+          The "Cookie Settings" link in the footer still stores your DLinRT analytics preference
+          and clears the old counter identifiers, but it does not change Lovable's visit statistics.
         </p>
 
         <h2 className="text-xl font-semibold mt-6 mb-3">6. Sub-processors &amp; international transfers</h2>
@@ -96,7 +112,7 @@ const PrivacyPolicy = () => (
           <li><strong>Access &amp; portability:</strong> download a machine-readable JSON export of your data from <em>Profile → Data Export</em>.</li>
           <li><strong>Rectification:</strong> edit your profile fields directly on the <em>Profile</em> page.</li>
           <li><strong>Erasure ("right to be forgotten"):</strong> permanently delete your account and associated personal data from <em>Profile → Delete Account</em>. Free-text fields you submitted (contact messages, feedback) are also scrubbed of identifying email at the same time.</li>
-          <li><strong>Withdraw consent:</strong> unsubscribe from any newsletter via the link in each email, or disable analytics in <em>Cookie Settings</em>.</li>
+          <li><strong>Withdraw consent:</strong> unsubscribe from any newsletter via the link in each email. For any other consent withdrawal, contact <a className="text-[#5090D0] hover:underline" href="mailto:info@dlinrt.eu">info@dlinrt.eu</a>.</li>
           <li><strong>Restriction &amp; objection:</strong> contact <a className="text-[#5090D0] hover:underline" href="mailto:info@dlinrt.eu">info@dlinrt.eu</a>.</li>
           <li><strong>Complaint:</strong> you may lodge a complaint with your local EU data protection authority.</li>
         </ul>

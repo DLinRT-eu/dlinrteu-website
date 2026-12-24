@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { X, Settings } from 'lucide-react';
@@ -53,13 +54,22 @@ const CookieConsent = () => {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <h3 className="font-semibold text-gray-900 mb-2">
-                  We use cookies to improve your experience
+                  Visit statistics and your preferences
                 </h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  We use analytics cookies to understand how you use our website and improve your experience. 
-                  These cookies help us track visitor statistics while respecting your privacy. 
-                  You can choose which cookies to accept.
-                </p>
+                <div className="text-sm text-gray-600 mb-4 space-y-2">
+                  <p>
+                    We use a necessary cookie to remember your choice. DLinRT no longer uses its own
+                    visit counter. Lovable counts visits for us without identifying you.
+                  </p>
+                  <p>
+                    We record clicks and other actions for every visitor, unless your browser sends a
+                    Global Privacy Control signal. The preference below does not change these Lovable
+                    statistics.
+                  </p>
+                  <p>
+                    Read our <Link to="/privacy-policy" className="text-[#5090D0] underline">Privacy Policy</Link> for details.
+                  </p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   <Button 
                     onClick={handleAcceptAll}

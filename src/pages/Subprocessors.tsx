@@ -37,8 +37,8 @@ const SUBPROCESSORS: Row[] = [
   },
   {
     name: "Lovable",
-    role: "Application build, preview hosting, and deployment platform",
-    data: "Operational logs only; no end-user PII is shared for the production runtime beyond what Supabase already stores",
+    role: "Application hosting, deployment platform, and visitor analytics",
+    data: "Hosting operational data and non-identifying visitor analytics: pages visited, referring source, country, browser, operating system, device type, time on page, page speed, errors, and clicks",
     location: "European Union",
     safeguard: "EU hosting; DPA in place",
     url: "https://lovable.dev/privacy",
@@ -54,7 +54,7 @@ const Subprocessors = () => (
     />
     <main className="max-w-5xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Sub-processors</h1>
-      <p className="text-sm text-gray-500 mb-6"><strong>Last updated: June 22, 2026</strong></p>
+      <p className="text-sm text-gray-500 mb-6"><strong>Last updated: December 24, 2026</strong></p>
 
       <p className="mb-6">
         DLinRT.eu uses a small number of carefully selected service providers ("sub-processors")
