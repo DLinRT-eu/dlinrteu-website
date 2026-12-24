@@ -31,7 +31,7 @@
 - [x] Repair transactional email and newsletter audience/broadcast transport; 24 functions deployed, admin-only test delivered, audiences/broadcasts readable; company reminders not resent.
 - [x] Add regression tests and a reconciliation report; public product/task flows browser-verified on desktop and phone; preview build OK.
 - [x] Mirada DOI 10.1016/j.radonc.2021.08.014 — full text verified; approved prototype DLCExpert E1/L2 paper added on 2026-12-21.
-- [ ] Tracking-domain DNS — Resend reports failed tracking CNAME for info.dlinrt.eu; DNS owner action required. Sending DKIM/SPF are verified.
+- [x] Tracking-domain DNS — info.dlinrt.eu CNAME to links1.resend-dns.com added at IONOS; Resend now reports the domain verified with all records passing.
 - [ ] Resend failed certification reminders — awaits explicit user go-ahead; 48 failed events concern 45 distinct recipients, so avoid duplicate resends and retain suppression.
 
 ## Discontinued products
