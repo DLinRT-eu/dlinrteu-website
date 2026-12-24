@@ -23,3 +23,4 @@
 - Public newsletter requests only send signed mailbox-confirmation links; only confirmation creates subscriptions — why: strangers must not enroll other addresses.
 - Inbox HTML uses `inboxHtml` sanitization and visible link destinations — why: email must not impersonate trusted controls.
 - GDPR exports require a confirmed email and exact equality; security diagnostics omit caller content — why: private records and logs stay isolated.
+- The app runs no visit counter of its own; visit statistics come from the hosting platform's analytics — why: an anonymous endpoint writing with the service role let anyone alter the totals.

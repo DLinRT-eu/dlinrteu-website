@@ -1,7 +1,6 @@
 import React from 'react';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { usePageTracking } from '@/services/analytics/hooks/usePageTracking';
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -20,9 +19,6 @@ const PageLayout = ({
   structuredData,
   className = ""
 }: PageLayoutProps) => {
-  // Auto-track page views
-  usePageTracking();
-
   return (
     <div className={`min-h-screen flex flex-col ${className}`}>
       {(title || description || canonical || structuredData) && (

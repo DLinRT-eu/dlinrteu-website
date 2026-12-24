@@ -21,7 +21,8 @@
 - [x] Sanitize inbox HTML and show actual link destinations; retain legitimate links and optional images.
 - [x] Review company certification: intentional manufacturer attestation, not independent clinical approval; no workflow changes.
 - [x] Run 13 focused regression tests, confirm live rejection paths and browser-check the newsletter prompt and sanitization helper; no real email sent or authenticated reviewer/inbox session exercised.
-- [ ] Legacy analytics writes — awaiting approval to restrict to signed-in users; anonymous visitor counts would stop.
+- [x] Legacy visit counter switched off; its public write endpoint is removed and stored records are kept.
+- [ ] Cookie banner and privacy policy still describe the removed visit counter — awaiting the owner's choice on wording.
 - [ ] Newsletter consent invitations — awaiting approval to require authentication and defer sending until account verification.
 
 ## Reviewer evidence and email readiness — 2026-11-29

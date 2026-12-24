@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach } from 'vitest';
-import { setCookieConsent, getCookie, clearAnalyticsCookies } from './cookieUtils';
-import { isTrackingAllowed, clearTrackingIds } from '@/services/analytics/storageUtils';
+import { setCookieConsent, getCookie, getCookieConsent, clearAnalyticsCookies } from './cookieUtils';
 
 describe('consent withdrawal', () => {
   beforeEach(() => {
@@ -18,13 +17,13 @@ describe('consent withdrawal', () => {
     setCookieConsent({ analytics: false });
     expect(getCookie('dlinrt-visitor-id')).toBeNull();
     expect(sessionStorage.getItem('dlinrt-session-id')).toBeNull();
-    expect(isTrackingAllowed()).toBe(false);
+    expect(getCookieConsent()?.analytics).toBe(false);
   });
 
-  it('clearTrackingIds works even after consent is already withdrawn', () => {
+  it('clearAnalyticsCookies works even after consent is already withdrawn', () => {
     setCookieConsent({ analytics: false });
     document.cookie = 'dlinrt-visitor-id=abc; path=/';
-    clearTrackingIds();
+    clearAnalyticsCookies();
     expect(getCookie('dlinrt-visitor-id')).toBeNull();
   });
 
