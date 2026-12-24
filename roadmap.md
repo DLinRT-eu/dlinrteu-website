@@ -23,7 +23,7 @@
 - [x] Run 13 focused regression tests, confirm live rejection paths and browser-check the newsletter prompt and sanitization helper; no real email sent or authenticated reviewer/inbox session exercised.
 - [x] Legacy visit counter switched off; its public write endpoint is removed and stored records are kept.
 - [ ] Cookie banner and privacy policy still describe the removed visit counter — awaiting the owner's choice on wording.
-- [ ] Newsletter consent invitations — awaiting approval to require authentication and defer sending until account verification.
+- [x] Newsletter consent invitations are sent only to a signed-in, verified account's own address.
 
 ## Reviewer evidence and email readiness — 2026-11-29
 - [x] Read all 58 annotated rows in the shared screening workbook; apply confirmed scores, nine additions and one removal.
